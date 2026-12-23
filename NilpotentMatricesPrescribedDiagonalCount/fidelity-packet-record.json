@@ -1,0 +1,326 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "1787b658a185cc83d53c9129a52ba9787ac003ddc37ec04e867dc28cd8f5b870",
+    "lake-manifest.json": "0a34cb0dcace36cb0aa4f39731f9e375df9720353b2678e43f164c4f19176e8b",
+    "lakefile.toml": "df9f8cd71dd43074390496d8def82fe890012c4eb3086c6432184bc76052c6bd",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "5a976e3d15c342fdb3ec1d06d380a6aee1db3aa36f3d2a48ac5167c1a766685e",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.TorusConj",
+        "details": [
+          "Inv.inv"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free",
+        "details": [
+          "Inv.inv"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Int"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.spanningSubgraphCount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_one": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_three": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_two": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (m : ℕ), True",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d), True",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d), True",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (d : Fin n → K) (_ : NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d) (A : Matrix (Fin n) (Fin n) K) (_ : A ^ n = 0) (_ : A.diag = d) (t : Fin n → Kˣ), True",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d), True",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension": "∃ (F : Type u_1) (inst : Field F) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → F) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_geometrically_integral": "∃ (F : Type u_1) (inst : Field F) (n : ℕ) (_ : 3 ≤ n) (d : Fin n → F) (_ : ∑ i : Fin n, d i = 0) (L : Type u_2) (inst_1 : Field L) (inst : Algebra F L), True",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus": "∃ (F : Type u_1) (inst : Field F) (n : ℕ) (_ : 3 ≤ n) (d : Fin n → F) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_zeros": "∃ (F : Type u_1) (L : Type u_2) (inst : Field F) (inst_1 : Field L) (inst_2 : Algebra F L) (n : ℕ) (d : Fin n → F) (_ : ∑ i : Fin n, d i = 0) (A : Matrix (Fin n) (Fin n) L) (_ : A.diag = fun (i : Fin n) => (algebraMap F L) (d i)), True",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotent_2x2_iff": "∃ (K : Type u_1) (inst : Field K) (A : Matrix (Fin 2) (Fin 2) K) (_ : A 0 0 + A 1 1 = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.no_zeroSumPartition_of_trace_ne_zero": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (d : Fin n → K) (_ : ∑ i : Fin n, d i ≠ 0) (σ : Finpartition Finset.univ), True",
+      "NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (ψ : AddChar K ℂ) (_ : ψ ≠ 1) (n : ℕ) (t : Fin n → K), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 3 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_eval_one": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 5 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (_ : 4 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_extension_poly": "∃ (K : Type u_1) (L : Type u_2) (inst : Field K) (inst_1 : Field L) (inst_2 : Fintype L) (ι : K →+* L) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (_ : ∑ i : Fin n, d i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_le_zeroDiag": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ) (_ : 2 ≤ n) (d : Fin n → K), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_partition_invariance": "∃ (K₁ : Type u_1) (K₂ : Type u_2) (inst : Field K₁) (inst_1 : Fintype K₁) (inst_2 : Field K₂) (inst_3 : Fintype K₂) (n : ℕ) (_ : 1 ≤ n) (d₁ : Fin n → K₁) (d₂ : Fin n → K₂) (_ : Fintype.card K₁ = Fintype.card K₂) (_ : ∀ (σ : Finpartition Finset.univ), NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d₁ σ ↔ NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d₂ σ), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_perm_invariance": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ) (d : Fin n → K) (π : Equiv.Perm (Fin n)), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_set_partition_formula": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_smul_invariance": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (n : ℕ) (d : Fin n → K) (c : K) (_ : c ≠ 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_spanning_subgraph_formula": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_strict_mono": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (n : ℕ) (_ : 1 ≤ n) (d : Fin n → K) (d' : Fin n → K) (_ : ∀ (σ : Finpartition Finset.univ), NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ → NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d' σ) (_ : ∃ (σ : Finpartition Finset.univ), NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d' σ ∧ ¬NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_subset_invariance": "∃ (K₁ : Type u_1) (K₂ : Type u_2) (inst : Field K₁) (inst_1 : Fintype K₁) (inst_2 : Field K₂) (inst_3 : Fintype K₂) (n : ℕ) (_ : 1 ≤ n) (d₁ : Fin n → K₁) (d₂ : Fin n → K₂) (_ : Fintype.card K₁ = Fintype.card K₂) (_ : ∀ (S : Finset (Fin n)), ∑ i ∈ S, d₁ i = 0 ↔ ∑ i ∈ S, d₂ i = 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ), True",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_zero_of_trace_ne_zero": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (n : ℕ) (d : Fin n → K) (_ : ∑ i : Fin n, d i ≠ 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.torusConj_preserves": "∃ (K : Type u_1) (inst : Field K) (n : ℕ) (A : Matrix (Fin n) (Fin n) K) (B : Matrix (Fin n) (Fin n) K) (_ : NilpotentMatricesPrescribedDiagonalCount.TorusConj A B), True",
+      "NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly_values": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.two_by_two_nonzero_diag": "∃ (F : Type u_1) (inst : Field F) (a : F) (_ : a ≠ 0), True",
+      "NilpotentMatricesPrescribedDiagonalCount.two_by_two_zero_diag_two_lines": "∃ (F : Type u_1) (inst : Field F), True",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount_eq_eval": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ) (_ : 1 ≤ n), True",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic": "∃ (n : ℕ) (_ : 3 ≤ n), True",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_four": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_one": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_three": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_two": "True",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiag_potts_formula": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (n : ℕ) (_ : 1 ≤ n), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly": "ea621119a085385f27ac13b13521a824da9ff12557cb49ccbf99a6b79baf3a86",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_one": "456fbc1d39c6ee2578084d6bcf4e9a309588c9e2c3cc10c2c3ca7afd6bdddcb2",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence": "341b634678ed0c2ace5d98a92ff41d739b9748efaeea41f1be540fde08000124",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_three": "31c67510478a0acd3ea65d104982790c575147187ceb44cd8cdb1db10143ad58",
+      "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_two": "4ab562317252dc5afb8c5a12fd997add3081c9307caff01cc74228d005033cdb",
+      "NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag": "3d7366fe4086ea4bed9af59d88c798745588449816bb2b2e3980f3b30897ea79",
+      "NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count": "00d4b2430849911b2c19d1e8a9750aaf71197ebd5043496cb9b662742556959d",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula": "2d91667c5849bd65166036efc7309cd944ce128c34392cf8cdcce5286e2d074f",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph": "fd64f68836cb6baa949c77fe5dcc35773f7131fea726a85770acf6c1c770fd4d",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free": "5688cba0d689866da4fc59a1f6f10a8576737fb7a03eb9294d09ef80ee63fe26",
+      "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count": "10c0938e89143c60629db9aaa3381268a6d901b1e90776c58c7dae54b286a464",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension": "1bd4f9b9ea39bb4fcb215333d3f8e4bcb797029cb8a235d6d6f01f3839b9643b",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_geometrically_integral": "b4260869b94928455ae2adb2404f950b28d5825f1b6a28c62d08d563ff4cc278",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus": "3f686994aac0d80886c6e2c02eb935efab0401c4fa15d840e5f70a382268ec64",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_zeros": "4eb6eb740874737784eab2c71cd609c0603235b69a20789f24fab65c9daa3cfc",
+      "NilpotentMatricesPrescribedDiagonalCount.nilpotent_2x2_iff": "6aacf9b28ba7fece993013bc867f3d7d2964b112cf793d4090c0607b549ff979",
+      "NilpotentMatricesPrescribedDiagonalCount.no_zeroSumPartition_of_trace_ne_zero": "646e93174cfe930b8a7bba0a8d51dc317729d711d26b1c53c12588ead23ea338",
+      "NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent": "8b24ee48cf1bcf91cde95aedce2788dd45f04df5638759ad7cf1174b8b4769b9",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic": "960b608a6dddb693d1768c51d7ff9d2e5afdd67219673dbf6007d773b7488876",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_eval_one": "751363c4fb87a24c22d3e977a579a38f77184111f7ca3f61e2f527babd53548a",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff": "772f2a8f44f7177249cb8411592f986274cc558c9a795795d9105d86f405c14a",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff": "399d042b17222d520455d429502d3cd0f603b745ef4ce5e90aae195c78cdf5fa",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff": "15a4446c8e08411cecfdcb697771ada294c2f2a0ecf443905db44bf985b15c56",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one": "83823e456433ebb1e507d8743013e70aebd047d0cfc70b896ecf793eb3056425",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap": "5ced106297fdbc0c5bd2adfd6d9696d5f5f2135d04be9df2b2a1aa50ee880266",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_extension_poly": "f4b12e0ec512a94007ae6c9c6a3295bc8a5187534b31634aa8248f65f8312d35",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic": "b7c429420b6635e3a2dd542271404a8ef5f1aafc21cb402a364fc0a0d8d44161",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_le_zeroDiag": "3d25a7038cfd7a2f2d08f1593ba17e0e29edef440bce2d66159007bb69f927bd",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula": "ebe89d7ad70487973a5a84b6cbc8b50cabc9c5a407354d6eca54b39630942745",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_partition_invariance": "424a8d52e45446c11c7091a3309c083cd4a1ca42276ed24f233720f7f4c592bd",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_perm_invariance": "2c7252ad6d7671cde97653fe434f21b99e1f9ebd0507e32c15f2a1f56821d3d4",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_set_partition_formula": "4c347d4114a7cb98f763d465212930ae60ce41fa0c5d62d3ed5e6b0040a48a44",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_smul_invariance": "26af26d1985100c43853224cc8e808eb501aab029dc0508812e3eed0efebad2f",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_spanning_subgraph_formula": "d985a24d057d6f52550866fc3e1f2935bfd3c7eb9f82372c638e2156d8f9a8df",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_strict_mono": "637490096fa545ba3b2723d7561cddbf256f619186728d8cc4be7b672bf5d299",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_subset_invariance": "e6fa39a3a3b16974284aa2bf5d398e0a7bec496e0cf7ee4a68960a6a1bf7bb5c",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total": "b44adc7362e0830923149a9091a9120071b4210351d170c04c78aa3f64db0233",
+      "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_zero_of_trace_ne_zero": "7baf344d54661cd261931fa063ed64cd0d46a8028a79ba6d8174829747f01118",
+      "NilpotentMatricesPrescribedDiagonalCount.torusConj_preserves": "11ff58be76c62e7be08e5ff865137c1469122515c2d521bdfb7700bff316744b",
+      "NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly_values": "69ebd981e8ef132d7d43cf8dfcfd28c90821079d47a9dd0e05531cb34a95a012",
+      "NilpotentMatricesPrescribedDiagonalCount.two_by_two_nonzero_diag": "51b10907c67d58140e1c1002b9789c440bfa15b1d85f32b845ee05ee71bf4572",
+      "NilpotentMatricesPrescribedDiagonalCount.two_by_two_zero_diag_two_lines": "40a8bbb7cdd762a68f58bb84fa8ef9444c6e34298de4a335430a34c3a6d7029d",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount_eq_eval": "6d04f4092dc4063a469b4d71a865e914f1a480e774c2061b82cb381df4e78656",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic": "b7147583c3e7dd090511f002c76d6939f3a8f2d91914676f736b1845fa3f1bc7",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_four": "ed4231726a506bf9d0390e819894178166250fd326592e883df5b72284661e82",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_one": "1b4265f7c6dafa75d741d1c1197f9ed2d2f648a974ae1779c80abd15ea9993df",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_three": "7993d6291669fc0a2db5bb1dc47761f97f63cd7c8e5c358cdabdde866203cfbd",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_two": "bb4ea33eacf5182632af8330b4de0a0574a7aac5240f00632bd9551c07b1b5b7",
+      "NilpotentMatricesPrescribedDiagonalCount.zeroDiag_potts_formula": "ae19e6ac2ebab586ca90b56e5ce81aa58cfb11a2dbb9f5e10a3bd2633e90e67d"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "NilpotentMatricesPrescribedDiagonalCount"
+}

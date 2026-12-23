@@ -1,0 +1,139 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Nilpotent matrices over F_q with a prescribed diagonal: a zero-sum set-partition formula",
+  "description": "We count the nilpotent n by n matrices, n at least 1, over a finite field that have a prescribed diagonal d. The count is an explicit sum over the set partitions of the index set whose blocks have zero diagonal sum. Each block contributes the connected-graph polynomial, which is a power of q-1 times the tree inversion enumerator. The consequences are a counting polynomial valid over every finite extension, its degree, leading and lowest coefficients for d of sum zero, a closed formula for generic diagonals with the orbit count of the diagonal torus, the largest count, and a lower bound for d of sum zero that exactly the generic d attain. For n at least 3 and d of sum zero the scheme of such matrices is a geometrically integral complete intersection of dimension (n-1)^2, smooth exactly where the (n-1)st power is nonzero. This Lean 4 package states and proves 49 theorems and assumes no external result. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "nilpotent matrices",
+    "finite fields",
+    "set partitions",
+    "tree inversions",
+    "math.CO",
+    "math.RT",
+    "math.AG"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1807.04057",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1408.1433",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:0803.1477",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.31602",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2410.16217",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1912.12562",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1090/S0002-9904-1968-11888-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02107572",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:0808.2998",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1001.4283",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1305.6621",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1611.05499",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1710.01424",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2004.09620",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2608.25994",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.29305",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.21451",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0409211",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0503607",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0511163",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0606056",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

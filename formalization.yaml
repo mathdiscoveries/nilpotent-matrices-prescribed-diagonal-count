@@ -1,0 +1,379 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Nilpotent matrices over F_q with a prescribed diagonal: a zero-sum set-partition formula"
+  description: "We count the nilpotent n by n matrices, n at least 1, over a finite field that have a prescribed diagonal d. The count is an explicit sum over the set partitions of the index set whose blocks have zero diagonal sum. Each block contributes the connected-graph polynomial, which is a power of q-1 times the tree inversion enumerator. The consequences are a counting polynomial valid over every finite extension, its degree, leading and lowest coefficients for d of sum zero, a closed formula for generic diagonals with the orbit count of the diagonal torus, the largest count, and a lower bound for d of sum zero that exactly the generic d attain. For n at least 3 and d of sum zero the scheme of such matrices is a geometrically integral complete intersection of dimension (n-1)^2, smooth exactly where the (n-1)st power is nonzero. This Lean 4 package states and proves 49 theorems and assumes no external result. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.RT", "math.AG"]
+  msc2020: ["05A15", "15B33", "14G15", "05C31"]
+
+sources:
+  - title: "Nilpotent matrices over F_q with a prescribed diagonal: a zero-sum set-partition formula"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count"
+    relationship: other
+    author_endorsement: participated
+    note: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Arithmetic and metric aspects of open de Rham spaces"
+    authors:
+      - "Tamás Hausel"
+      - "Michael Lennox Wong"
+      - "Dimitri Wyss"
+    id: "https://arxiv.org/abs/1807.04057"
+    type: paper
+    location: "Proof of Lemma 5.2.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Records the Fourier transform of the nilpotent cone."
+  - title: "DT-invariants of quivers and the Steinberg character of GL_n"
+    authors:
+      - "Emmanuel Letellier"
+    id: "https://arxiv.org/abs/1408.1433"
+    type: paper
+    location: "Theorem 3.6"
+    relationship: background
+    author_endorsement: n/a
+    note: "Source of the nilpotent cone transform. The diagonal case is proved directly here."
+  - title: "Some variants of the exponential formula, with application to the multivariate Tutte polynomial (alias Potts model)"
+    authors:
+      - "Alexander D. Scott"
+      - "Alan D. Sokal"
+    id: "https://arxiv.org/abs/0803.1477"
+    type: paper
+    location: "Section 4, equation (4.16)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Records the identity between connected graphs and tree inversions, which is proved directly here."
+  - title: "The inversion enumerator for labeled trees"
+    authors:
+      - "C. L. Mallows"
+      - "John Riordan"
+    id: "https://doi.org/10.1090/S0002-9904-1968-11888-9"
+    type: paper
+    location: "https://doi.org/10.1090/S0002-9904-1968-11888-9"
+    relationship: background
+    author_endorsement: n/a
+    note: "Credited by Scott and Sokal for the tree-inversion identity, which is proved directly here. The paper itself was not read [to check]."
+  - title: "Une famille de polynômes ayant plusieurs propriétés énumeratives"
+    authors:
+      - "Germain Kreweras"
+    id: "https://doi.org/10.1007/BF02107572"
+    type: paper
+    location: "https://doi.org/10.1007/BF02107572"
+    relationship: background
+    author_endorsement: n/a
+    note: "Credited by Scott and Sokal for the tree-inversion identity, which is proved directly here. The paper itself was not read [to check]."
+  - title: "Tensor powers of the Steinberg character of GL_n(F_q), zonotopal algebras, and quiver varieties"
+    authors:
+      - "Emmanuel Letellier"
+      - "Fernando Rodriguez-Villegas"
+    id: "https://arxiv.org/abs/2611.31602"
+    type: paper
+    location: "Version 1, pages 21-22"
+    relationship: background
+    author_endorsement: n/a
+    note: "The multiplicative analogue of the generic case. It does not count matrices with a prescribed diagonal."
+  - title: "Hikita surjectivity for N///T"
+    authors:
+      - "Linus Setiabrata"
+    id: "https://arxiv.org/abs/2410.16217"
+    type: paper
+    location: "Version 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Studies the torus reduction of the zero-diagonal nilpotent matrices over the complex numbers."
+  - title: "The probability that an operator is nilpotent"
+    authors:
+      - "Tom Leinster"
+    id: "https://arxiv.org/abs/1912.12562"
+    type: paper
+    location: "Version 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "An elementary proof of the Fine–Herstein count, which is proved directly here."
+  - title: "Nilpotent orbits in the dual of classical Lie algebras in characteristic 2 and the Springer correspondence"
+    authors:
+      - "Ting Xue"
+    id: "https://arxiv.org/abs/0808.2998"
+    type: paper
+    location: "https://arxiv.org/abs/0808.2998"
+    relationship: background
+    author_endorsement: n/a
+    note: "Counts nilpotent orbits in the dual of classical Lie algebras. It does not fix a diagonal."
+  - title: "Pieces of nilpotent cones for classical groups"
+    authors:
+      - "Pramod N. Achar"
+      - "Anthony Henderson"
+      - "Eric Sommers"
+    id: "https://arxiv.org/abs/1001.4283"
+    type: paper
+    location: "https://arxiv.org/abs/1001.4283"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares pieces of the nilpotent cones of classical groups. It does not fix a diagonal."
+  - title: "The arithmetic Tutte polynomials of the classical root systems"
+    authors:
+      - "Federico Ardila"
+      - "Federico Castillo"
+      - "Michael Henley"
+    id: "https://arxiv.org/abs/1305.6621"
+    type: paper
+    location: "https://arxiv.org/abs/1305.6621"
+    relationship: background
+    author_endorsement: n/a
+    note: "Tutte polynomials of the classical root systems, related to the graph sums used here."
+  - title: "Enumeration of commuting pairs in Lie algebras over finite fields"
+    authors:
+      - "Jason Fulman"
+      - "Robert Guralnick"
+    id: "https://arxiv.org/abs/1611.05499"
+    type: paper
+    location: "https://arxiv.org/abs/1611.05499"
+    relationship: background
+    author_endorsement: n/a
+    note: "Counts commuting pairs in Lie algebras over finite fields. It does not fix a diagonal."
+  - title: "Tutte polynomials of hyperplane arrangements and the finite field method"
+    authors:
+      - "Federico Ardila"
+    id: "https://arxiv.org/abs/1710.01424"
+    type: paper
+    location: "https://arxiv.org/abs/1710.01424"
+    relationship: background
+    author_endorsement: n/a
+    note: "The finite field method for Tutte polynomials."
+  - title: "Symplectic duality and implosions"
+    authors:
+      - "Andrew Dancer"
+      - "Amihay Hanany"
+      - "Frances Kirwan"
+    id: "https://arxiv.org/abs/2004.09620"
+    type: paper
+    location: "https://arxiv.org/abs/2004.09620"
+    relationship: background
+    author_endorsement: n/a
+    note: "Hyperkähler implosion for the complex nilpotent cone. It has no count over a finite field."
+  - title: "Crepant partial resolutions of the nilpotent cone via Hamiltonian reduction"
+    authors:
+      - "Gwyn Bellamy"
+      - "Tom Gannon"
+    id: "https://arxiv.org/abs/2608.25994"
+    type: paper
+    location: "https://arxiv.org/abs/2608.25994"
+    relationship: background
+    author_endorsement: n/a
+    note: "Obtains partial resolutions of the nilpotent cone as Hamiltonian reductions. It does not count matrices with a fixed diagonal."
+  - title: "Statistics of entries of matrices from the general linear group over a finite field"
+    authors:
+      - "Ofir Gorodetsky"
+    id: "https://arxiv.org/abs/2610.29305"
+    type: paper
+    location: "https://arxiv.org/abs/2610.29305"
+    relationship: background
+    author_endorsement: n/a
+    note: "Counts invertible matrices with prescribed diagonal entries. The matrices are not nilpotent."
+  - title: "Counting matrices of prescribed Jordan type in incidence algebras"
+    authors:
+      - "Keivan Mallahi-Karai"
+      - "Samrith Ram"
+      - "Hadi Salmasian"
+    id: "https://arxiv.org/abs/2611.21451"
+    type: paper
+    location: "https://arxiv.org/abs/2611.21451"
+    relationship: background
+    author_endorsement: n/a
+    note: "Fourier duality for coordinate subspaces when one of the two consists of nilpotent matrices."
+  - title: "Computing the Tutte polynomial of a hyperplane arrangement"
+    authors:
+      - "Federico Ardila"
+    id: "https://arxiv.org/abs/math/0409211"
+    type: paper
+    location: "https://arxiv.org/abs/math/0409211"
+    relationship: background
+    author_endorsement: n/a
+    note: "The finite field method for Tutte polynomials."
+  - title: "The multivariate Tutte polynomial (alias Potts model) for graphs and matroids"
+    authors:
+      - "Alan D. Sokal"
+    id: "https://arxiv.org/abs/math/0503607"
+    type: paper
+    location: "https://arxiv.org/abs/math/0503607"
+    relationship: background
+    author_endorsement: n/a
+    note: "The subgraph expansion of the Potts partition function."
+  - title: "Betti numbers of holomorphic symplectic quotients via arithmetic Fourier transform"
+    authors:
+      - "Tamás Hausel"
+    id: "https://arxiv.org/abs/math/0511163"
+    type: paper
+    location: "https://arxiv.org/abs/math/0511163"
+    relationship: background
+    author_endorsement: n/a
+    note: "Point counts by Fourier transform over finite fields."
+  - title: "Integer sequences and matrices over finite fields"
+    authors:
+      - "Kent E. Morrison"
+    id: "https://arxiv.org/abs/math/0606056"
+    type: paper
+    location: "https://arxiv.org/abs/math/0606056"
+    relationship: background
+    author_endorsement: n/a
+    note: "Records the count of all nilpotent matrices, without a condition on the diagonal."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "NilpotentMatricesPrescribedDiagonalCount"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "NilpotentMatricesPrescribedDiagonalCount/Verify.lean"
+  sanity_file: "NilpotentMatricesPrescribedDiagonalCount/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 49
+  exact_claims: 49
+  total_claims: 49
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 49 statements in Challenge.lean are proved, under their stated hypotheses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the proved statements."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library; Challenge.lean retains Palomar Comparator sorry placeholders, and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission)."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The Lean 4 kernel checked the proofs in the implementation library, and Verify.lean reports their axioms. Challenge.lean contains specification placeholders for the Palomar Comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The Potts identity is stated after multiplying by q^n. Freeness of the projective torus is stated as: an element that fixes a point is a scalar."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "All 49 statements are proved in Lean. The match between the statements and the mathematics has not been reviewed yet. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "NilpotentMatricesPrescribedDiagonalCount"
+  theorems:
+    - name: "fine_herstein_count"
+      informal: "There are q^(m^2-m) nilpotent m by m matrices over a field with q elements."
+    - name: "parabolic_fourier_nilpotent"
+      informal: "For any nontrivial additive character, the Fourier transform of the nilpotent cone at a diagonal matrix D is q^(n^2-n-e(D)), where e(D) counts the pairs i < j whose diagonal entries in D differ."
+    - name: "prescribed_diag_zero_of_trace_ne_zero"
+      informal: "If the diagonal sum is nonzero, the count is zero."
+    - name: "prescribed_diag_spanning_subgraph_formula"
+      informal: "For n at least 1, the count as a sum over spanning subgraphs whose components all have zero diagonal sum."
+    - name: "prescribed_diag_set_partition_formula"
+      informal: "For n at least 1, the count as a sum over zero-sum set partitions, with prefactor q^binom(n-1,2) and weight q^(|sigma|-1)."
+    - name: "prescribed_diag_extension_poly"
+      informal: "For n at least 1, one integer polynomial gives the count for d over every finite extension field."
+    - name: "connGraphPoly_recurrence"
+      informal: "For m at least 1 the connected-graph polynomials satisfy the component recurrence."
+    - name: "connGraphPoly_eq_treeInversionPoly"
+      informal: "For m at least 1, c_m(X) = (X-1)^(m-1) J_m(X), with J_m the tree inversion enumerator."
+    - name: "connGraphPoly_one"
+      informal: "c_1(X) = 1."
+    - name: "connGraphPoly_two"
+      informal: "c_2(X) = X-1."
+    - name: "connGraphPoly_three"
+      informal: "c_3(X) = (X-1)^2 (X+2)."
+    - name: "zeroDiag_potts_formula"
+      informal: "For n at least 1, the zero-diagonal count, multiplied by q^n, as a sum over functions from the index set to the field."
+    - name: "zeroDiagNilpotentCount_eq_eval"
+      informal: "For n at least 1 the zero-diagonal count is the value at q of a polynomial Z_n independent of the field."
+    - name: "zeroDiagPoly_one"
+      informal: "Z_1(X) = 1."
+    - name: "zeroDiagPoly_two"
+      informal: "Z_2(X) = 2X-1."
+    - name: "zeroDiagPoly_three"
+      informal: "Z_3(X) = X^4+4X^3-6X^2+2X."
+    - name: "zeroDiagPoly_four"
+      informal: "Z_4(X) = X^9+4X^7+6X^6-27X^5+23X^4-6X^3."
+    - name: "prescribedDiagPoly_degree_and_monic"
+      informal: "For n at least 3 and zero diagonal sum the counting polynomial is monic of degree (n-1)^2."
+    - name: "zeroDiagPoly_degree_and_monic"
+      informal: "For n at least 3 the zero-diagonal polynomial Z_n is monic of degree (n-1)^2."
+    - name: "prescribedDiagPoly_lowest_coeff"
+      informal: "For n at least 1 and zero diagonal sum X^binom(n-1,2) divides the counting polynomial, and the coefficient of that power is (-1)^(n-1) (n-1)!."
+    - name: "prescribedDiagPoly_spectral_gap"
+      informal: "For n at least 4 and zero diagonal sum the n-3 coefficients below the leading one vanish, and the next one is the number of zero entries of d."
+    - name: "prescribedDiagPoly_eval_one"
+      informal: "For n at least 1 and zero diagonal sum the counting polynomial at X = 1 is 1 if d = 0 and 0 otherwise."
+    - name: "generic_diag_formula"
+      informal: "For n at least 1 and generic d (zero sum, and no proper nonempty subset of zero sum) the count is q^binom(n-1,2) (q-1)^(n-1) J_n(q)."
+    - name: "prescribed_diag_subset_invariance"
+      informal: "For n at least 1 the count depends only on q and the zero-sum index sets of d."
+    - name: "prescribed_diag_le_zeroDiag"
+      informal: "For n at least 2 the zero diagonal, and only it, has the largest count."
+    - name: "prescribed_diag_sum_total"
+      informal: "The counts over all diagonals add up to q^(n^2-n)."
+    - name: "exists_regular_nilpotent_prescribed_diag"
+      informal: "Over every field, if n is at least 1 and the diagonal sum is zero, a nilpotent matrix with diagonal d and nonzero (n-1)st power exists."
+    - name: "nilpotent_2x2_iff"
+      informal: "Over every field, a 2 by 2 matrix with diagonal (a,-a) and off-diagonal entries b and c is nilpotent exactly when bc = -a^2."
+    - name: "prescribed_diag_literal_formula"
+      informal: "For n at least 1 the count is q^((n^2-3n)/2) times the sum over zero-sum partitions of the products of q c_|C|(q)."
+    - name: "no_zeroSumPartition_of_trace_ne_zero"
+      informal: "If the diagonal sum is nonzero, there is no zero-sum set partition."
+    - name: "treeInversionPoly_values"
+      informal: "J_1 = 1, J_2 = 1 and J_3 = X+2."
+    - name: "prescribedDiagPoly_natDegree_leadingCoeff"
+      informal: "For zero diagonal sum the degree is (n-1)^2 for every n at least 1. The leading coefficient is 1, except 2 at n = 2 and d = 0."
+    - name: "prescribedDiagPoly_next_coeff"
+      informal: "For n at least 5 and zero diagonal sum the coefficient of X^((n-1)^2-(n-1)) is -n."
+    - name: "prescribedDiagPoly_order_at_one"
+      informal: "For n at least 1 and zero diagonal sum the counting polynomial vanishes at X = 1 to order exactly n-r, where r is the largest number of blocks of a zero-sum partition, and its leading coefficient there is positive."
+    - name: "generic_diag_formula_connGraph"
+      informal: "For n at least 1 and generic d the count is q^binom(n-1,2) c_n(q)."
+    - name: "torusConj_preserves"
+      informal: "Diagonal conjugation preserves the matrices counted."
+    - name: "generic_diag_torus_free"
+      informal: "For generic d only scalars fix a nilpotent matrix with diagonal d, so the projective torus acts freely."
+    - name: "generic_diag_torus_orbit_count"
+      informal: "For n at least 1 and generic d the torus has q^binom(n-1,2) J_n(q) orbits."
+    - name: "prescribed_diag_partition_invariance"
+      informal: "For n at least 1 the count depends only on q and the zero-sum partitions of d."
+    - name: "prescribed_diag_perm_invariance"
+      informal: "Permuting the diagonal does not change the count."
+    - name: "prescribed_diag_smul_invariance"
+      informal: "Scaling the diagonal by a nonzero scalar does not change the count."
+    - name: "prescribed_diag_strict_mono"
+      informal: "For n at least 1, if every zero-sum partition of d is one of d' and d' has at least one more, then the count for d' is strictly larger."
+    - name: "prescribed_diag_ge_generic"
+      informal: "For n at least 1 and zero diagonal sum the count is at least q^binom(n-1,2) (q-1)^(n-1) J_n(q), with equality exactly when d is generic."
+    - name: "nilpotentIdeal_zeros"
+      informal: "For zero diagonal sum, over every extension field, the zeros of (e_2, ..., e_n) are the nilpotent matrices with diagonal d."
+    - name: "nilpotentCoordRing_geometrically_integral"
+      informal: "For n at least 3 and zero diagonal sum the coordinate ring stays a domain after every field extension."
+    - name: "nilpotentCoordRing_dimension"
+      informal: "For n at least 1 and zero diagonal sum the coordinate ring has dimension (n-1)^2 and codimension n-1."
+    - name: "nilpotentCoordRing_smoothLocus"
+      informal: "For n at least 3 and zero diagonal sum the smooth locus is the nonempty locus where the (n-1)st power is nonzero."
+    - name: "two_by_two_zero_diag_two_lines"
+      informal: "For n = 2 and d = 0 the scheme bc = 0 is the union of two lines."
+    - name: "two_by_two_nonzero_diag"
+      informal: "For n = 2 and d = (a,-a) with a nonzero the scheme bc = -a^2 is a smooth, geometrically integral curve isomorphic to the multiplicative group."

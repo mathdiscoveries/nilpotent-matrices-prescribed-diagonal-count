@@ -1,0 +1,636 @@
+'NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_zero_of_trace_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_spanning_subgraph_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_set_partition_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_extension_poly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiag_potts_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount_eq_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_eval_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_subset_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_le_zeroDiag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotent_2x2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.no_zeroSumPartition_of_trace_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.torusConj_preserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_partition_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_perm_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_smul_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_geometrically_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.two_by_two_zero_diag_two_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.two_by_two_nonzero_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.X_mul_zeroDiagPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_GL_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_GL_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_isCompl_mul_card_GL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_isNilpotent_end_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_linearEquiv_eq_card_GL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_parts_compPartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_parts_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_subsets_avoid0_mem1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_uMat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.choose_pred_add_choose_eq_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.conj_prodMap_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eval_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eval_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eval_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_kreweras' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_monic_and_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_top_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.count_eq_sum_partTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.diag_mul_uMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.edgeFinset_card_map_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.eq_oneBlock_of_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_coeffs_suffixProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_nontrivial_addChar_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_zeroSum_ne_oneBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.fourier_inversion_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.genericMatrix_map_aeval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.hessenbergMat_charpoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.hessenbergMat_diag' depends on axioms: [propext, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.hessenbergMat_pow_subdiag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.isTree_map_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.isZeroSumPartition_compPartition_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.isZeroSumPartition_oneBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.literal_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.matrix_isNilpotent_iff_pow_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotent_trace_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.oneBlock_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.one_add_mul_uInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.pMat_nilpotent_block_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.partTerm_oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.partTerm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.partition_degree_drop_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.partition_degree_lt_of_ne_indiscrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.partition_term_monic_and_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.pow_card_eq_zero_iff_charpoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_of_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.suffixProd_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.suffixProd_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_all_graphs_eq_X_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_card_finpartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_graphs_with_compPartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_sq_le_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_uMat_trace_addChar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.torusAct_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.torusAct_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.torusAct_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.torusAct_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly_kreweras' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uInv_mul_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_conj_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_conj_sub_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_mul_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_pow_n_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_uInv_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.uMat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.v0_notMem_comp1Avoid0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.v1_mem_comp1Avoid0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.walk_stay_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.walk_stay_compl_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.walk_stay_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagAux_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagAux_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagAux_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagAux_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagAux_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.zeroDiagAux_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.abel_identity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.abel_identity_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.algebraMap_residueField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.alternating_sum_choose_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_le_depth_localization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_le_finrank_derivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_offDiag_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chain_index_injective' does not depend on any axioms
+'NilpotentMatricesPrescribedDiagonalCount.chain_pow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chain_repr_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.charpoly_coeff_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartDet_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartHom_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartHom_chartCoord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartHom_chartInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartInv_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartInv_chartHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartInv_chartMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartInv_chartParam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartInv_chartRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartParam_X_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartParam_X_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartParam_cofactorDet_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartParam_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartRing_isDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.chartRing_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.cofactorDet_eq_rename' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.cofactorDet_ne_zero_of_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.cofactorMatrix_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.cofactorMatrix_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.cofactorMatrix_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.cofactorMatrix_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.cofactorMatrix_transfer_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.coheight_eq_ringKrullDim_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.coheight_le_coheight_comap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.coheight_le_finrank_of_derivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.coheight_le_of_nilpotentIdeal_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.derivation_map_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.derivation_rename_offRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.differentialAt_coeff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.eq_ker_chartParam_of_associatedPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_basis_quotient_X_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_chain_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_cofactorDet_notMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_derivation_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_ge_forall_mem_coheight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_ge_mem_coheight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_gt_associatedPrime_quotSMulTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_large_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_ne_and_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_nilpotent_seen_by_all_but' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_nilpotent_seen_by_all_but_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_point_in_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_point_pow_notMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_pow_mul_mem_of_chartParam_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_pow_ne_zero_of_cofactorMatrix_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_pow_notMem_of_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.exists_regular_of_depth_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_commutantPerp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_derivation_functionField_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_derivation_of_basis_kaehler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_kaehler_of_transcendenceBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_ker_le_chains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_le_finrank_derivation_of_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_le_of_basis_kaehler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.finrank_matCommutant_inf_diagonal_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.genericMatrix_diag_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.genericMatrix_map_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.genericMatrix_map_pow_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.genericMatrix_offDiag_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.isDomain_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.isUnit_chartCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.isUnit_chartMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.isWeaklyRegular_X_sub_C' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ker_chartParam_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.le_coheight_of_associatedPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.le_coheight_of_associatedPrime_coordRing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.le_coheight_of_associatedPrime_mvPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.le_coheight_of_associatedPrime_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.le_depth_quotSMulTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.le_finrank_ker_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.le_of_add_one_le_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.lt_finrank_tangentAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.mem_matCommutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.mem_smoothLocus_of_pow_notMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.mem_span_X_of_X_mul_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.mem_span_X_sub_C_of_mul_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.mem_support_quot_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.mkDerivation_eq_zero_of_mem_tangentAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.mulVec_chartRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_isDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_nontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_eq_ofList' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_isPrime_of_isAlgClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_le_ker_chartParam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_le_of_associatedPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_map_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.nonempty_laurentEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.offDiag_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.partition_degree_drop_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_top_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ringKrullDim_coordRing_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ringKrullDim_coordRing_of_isAlgClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ringKrullDim_laurent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ringKrullDim_le_of_isIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ringKrullDim_le_of_isIntegral_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ringKrullDim_quotient_var' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.ringKrullDim_tensorProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.rowCofactor_coeff_of_nilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.rowCofactor_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.rowCofactor_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.rowConst_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.rowConst_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.rowConst_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.rowlessMatrix_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.shiftMatrix_pow_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.smooth_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_finrank_ker_le_matCommutant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.trace_derivation_mul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.translate_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.translate_neg_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly_eval_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.two_mul_le_finrank_commutant_sup_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.universalMatrix_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.suffixProd_coeffs_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.suffixProd_coeffs_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.existsUnique_hessenbergMat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_nilpotent_addChar_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_four_factored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.apply_eq_zero_of_component_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.torusAct_eq_self_iff_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.sum_diag_component_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.supportGraph_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NilpotentMatricesPrescribedDiagonalCount.card_diagonals_zero_on_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

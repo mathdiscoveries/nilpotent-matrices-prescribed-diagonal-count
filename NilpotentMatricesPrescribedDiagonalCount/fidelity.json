@@ -1,0 +1,804 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "db26b70120e2a940486d8c4eac407278b13cd46fc5a71357d9ce69c410b2919f",
+  "scope": {
+    "axiom_reports": 268,
+    "specification_definitions": 22,
+    "compared_theorems": 49,
+    "supporting": 219,
+    "note": "Verify.lean queries 49 compared theorems and 219 supporting declarations. Eight private helper lemmas lack separate axiom reports. The 22 comparator definition checks are distinct from the 20 named definitions in the packet. Compound quotations are graded jointly by source claim. Each row identifies one theorem and its contribution. C16 and C17 share the dimension and geometric integrality results."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": false,
+      "informal_statement": "There are q^(m^2-m) nilpotent m by m matrices over a field with q elements.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count",
+      "lean_statement_sha256": "00d4b2430849911b2c19d1e8a9750aaf71197ebd5043496cb9b662742556959d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The count tests A^m=0 over every finite field, including the sole empty matrix at m=0.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.fine_herstein_count_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "For any nontrivial additive character, the Fourier transform of the nilpotent cone at a diagonal matrix D is q^(n^2-n-e(D)), where e(D) counts the pairs i < j whose diagonal entries in D differ.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent",
+      "lean_statement_sha256": "8b24ee48cf1bcf91cde95aedce2788dd45f04df5638759ad7cf1174b8b4769b9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The sum uses trace(diag(t)A), all nilpotents, any nontrivial complex additive character and each unequal pair once. The theorem also admits n=0.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.parabolic_fourier_nilpotent_nonvacuous"
+    },
+    {
+      "id": "C3.1",
+      "claim_id": "C3.1",
+      "is_main": true,
+      "informal_statement": "If the diagonal sum is nonzero, the count is zero.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_zero_of_trace_ne_zero",
+      "lean_statement_sha256": "7baf344d54661cd261931fa063ed64cd0d46a8028a79ba6d8174829747f01118",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Nonzero total makes the matrix fiber empty, giving the count assertion.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_zero_of_trace_ne_zero_nonvacuous"
+    },
+    {
+      "id": "C3.2",
+      "claim_id": "C3.2",
+      "is_main": true,
+      "informal_statement": "If the diagonal sum is nonzero, there is no zero-sum set partition.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.no_zeroSumPartition_of_trace_ne_zero",
+      "lean_statement_sha256": "646e93174cfe930b8a7bba0a8d51dc317729d711d26b1c53c12588ead23ea338",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Every candidate partition fails the block condition when the total is nonzero, giving the emptiness assertion.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.no_zeroSumPartition_of_trace_ne_zero_nonvacuous"
+    },
+    {
+      "id": "C4.1",
+      "claim_id": "C4.1",
+      "is_main": true,
+      "informal_statement": "For n at least 1 the count is q^((n^2-3n)/2) times the sum over zero-sum partitions of the products of q c_|C|(q).",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula",
+      "lean_statement_sha256": "ebe89d7ad70487973a5a84b6cbc8b50cabc9c5a407354d6eca54b39630942745",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The first equality uses a rational base with a signed integer exponent and one factor q times the evaluated graph polynomial per admissible block.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_literal_formula_nonvacuous"
+    },
+    {
+      "id": "C4.2",
+      "claim_id": "C4.2",
+      "is_main": true,
+      "informal_statement": "For n at least 1, the count as a sum over zero-sum set partitions, with prefactor q^binom(n-1,2) and weight q^(|sigma|-1).",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_set_partition_formula",
+      "lean_statement_sha256": "4c347d4114a7cb98f763d465212930ae60ce41fa0c5d62d3ed5e6b0040a48a44",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The second equality evaluates prescribedDiagPoly, whose definition gives the indicated sum with the outer binomial exponent for arbitrary d.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_set_partition_formula_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "$N(d) = q^{\\binom{n}{2} - n} \\sum_{E \\subseteq \\binom{[n]}{2}} (q - 1)^{|E|} \\prod_{C \\in \\pi_0([n], E)} \\left(q \\cdot \\mathbf{1}\\!\\left[\\sum_{i \\in C} d_i = 0\\right]\\right)$.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_spanning_subgraph_formula",
+      "lean_statement_sha256": "d985a24d057d6f52550866fc3e1f2935bfd3c7eb9f82372c638e2156d8f9a8df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "A graph with c components contributes zero if a component fails, otherwise it contributes (q−1)^|E| times q^(choose(n−1,2)+c−1). This absorbs exactly the c factors q, even at n=1,2.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_spanning_subgraph_formula_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "$X^{\\binom{m}{2}} = \\sum_{k=1}^m \\binom{m-1}{k-1} c_k(X) \\, X^{\\binom{m-k}{2}}$.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence",
+      "lean_statement_sha256": "341b634678ed0c2ace5d98a92ff41d739b9748efaeea41f1be540fde08000124",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The inclusive interval from 1 to m, binomial multiplicity and complement exponent agree over ℤ[X].",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.connGraphPoly_recurrence_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "$c_m(X) = (X - 1)^{m-1} J_m(X)$.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly",
+      "lean_statement_sha256": "ea621119a085385f27ac13b13521a824da9ff12557cb49ccbf99a6b79baf3a86",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Root 0 represents label 1. The strict inequality excludes the terminal vertex and a simple path from 0 to itself has no other vertex. Thus the path test counts precisely the stated inversions.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.connGraphPoly_eq_treeInversionPoly_nonvacuous"
+    },
+    {
+      "id": "C8.1",
+      "claim_id": "C8.1",
+      "is_main": false,
+      "informal_statement": "c_1(X) = 1.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_one",
+      "lean_statement_sha256": "456fbc1d39c6ee2578084d6bcf4e9a309588c9e2c3cc10c2c3ca7afd6bdddcb2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The one-vertex connected graph contributes 1."
+    },
+    {
+      "id": "C8.2",
+      "claim_id": "C8.2",
+      "is_main": false,
+      "informal_statement": "c_2(X) = X-1.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_two",
+      "lean_statement_sha256": "4ab562317252dc5afb8c5a12fd997add3081c9307caff01cc74228d005033cdb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The single edge on two vertices contributes X−1."
+    },
+    {
+      "id": "C8.3",
+      "claim_id": "C8.3",
+      "is_main": false,
+      "informal_statement": "c_3(X) = (X-1)^2 (X+2).",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_three",
+      "lean_statement_sha256": "31c67510478a0acd3ea65d104982790c575147187ceb44cd8cdb1db10143ad58",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The size-three connected sum is (X−1)²(X+2)."
+    },
+    {
+      "id": "C8.4",
+      "claim_id": "C8.4",
+      "is_main": false,
+      "informal_statement": "J_1 = 1, J_2 = 1 and J_3 = X+2.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly_values",
+      "lean_statement_sha256": "69ebd981e8ef132d7d43cf8dfcfd28c90821079d47a9dd0e05531cb34a95a012",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The simultaneous identities give J₁=1, J₂=1 and J₃=X+2 for the defined tree sum."
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "$Z_n(q) = q^{(n^2 - 3n)/2} \\sum_{f : [n] \\to \\mathbb{F}_q} q^{\\sum_{c \\in \\mathbb{F}_q} \\binom{|f^{-1}(c)|}{2}}$.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.zeroDiag_potts_formula",
+      "lean_statement_sha256": "ae19e6ac2ebab586ca90b56e5ce81aa58cfb11a2dbb9f5e10a3bd2633e90e67d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The finite field has q>0. Dividing the integer identity by q^n gives the stated exponent and the sum over all functions with every color included.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.zeroDiag_potts_formula_nonvacuous"
+    },
+    {
+      "id": "C10.1",
+      "claim_id": "C10.1",
+      "is_main": false,
+      "informal_statement": "For n at least 1, one integer polynomial gives the count for d over every finite extension field.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_extension_poly",
+      "lean_statement_sha256": "f4b12e0ec512a94007ae6c9c6a3295bc8a5187534b31634aa8248f65f8312d35",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The polynomial is computed over the original field. Every embedding into a finite field preserves and reflects the block tests by injectivity.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_extension_poly_nonvacuous"
+    },
+    {
+      "id": "C10.2",
+      "claim_id": "C10.2",
+      "is_main": false,
+      "informal_statement": "For n at least 1 the zero-diagonal count is the value at q of a polynomial Z_n independent of the field.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount_eq_eval",
+      "lean_statement_sha256": "6d04f4092dc4063a469b4d71a865e914f1a480e774c2061b82cb381df4e78656",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The zero count evaluates the field-independent polynomial. The identity prescribedDiagPoly_zero removes the vacuous block filter.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.zeroDiagNilpotentCount_eq_eval_nonvacuous"
+    },
+    {
+      "id": "C10.3",
+      "claim_id": "C10.3",
+      "is_main": false,
+      "informal_statement": "Z_1(X) = 1.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_one",
+      "lean_statement_sha256": "1b4265f7c6dafa75d741d1c1197f9ed2d2f648a974ae1779c80abd15ea9993df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The field-independent polynomial Z₁ is 1."
+    },
+    {
+      "id": "C10.4",
+      "claim_id": "C10.4",
+      "is_main": false,
+      "informal_statement": "Z_2(X) = 2X-1.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_two",
+      "lean_statement_sha256": "bb4ea33eacf5182632af8330b4de0a0574a7aac5240f00632bd9551c07b1b5b7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The field-independent polynomial Z₂ is 2X−1."
+    },
+    {
+      "id": "C10.5",
+      "claim_id": "C10.5",
+      "is_main": false,
+      "informal_statement": "Z_3(X) = X^4+4X^3-6X^2+2X.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_three",
+      "lean_statement_sha256": "7993d6291669fc0a2db5bb1dc47761f97f63cd7c8e5c358cdabdde866203cfbd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The four displayed powers and signed coefficients of Z₃ agree with the integer polynomial identity."
+    },
+    {
+      "id": "C10.6",
+      "claim_id": "C10.6",
+      "is_main": false,
+      "informal_statement": "Z_4(X) = X^9+4X^7+6X^6-27X^5+23X^4-6X^3.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_four",
+      "lean_statement_sha256": "ed4231726a506bf9d0390e819894178166250fd326592e883df5b72284661e82",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The coefficients of Z₄ at degrees 9,7,6,5,4,3 are 1,4,6,−27,23,−6 and all others vanish."
+    },
+    {
+      "id": "C11.1",
+      "claim_id": "C11.1",
+      "is_main": false,
+      "informal_statement": "For n at least 3 and zero diagonal sum the counting polynomial is monic of degree (n-1)^2.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic",
+      "lean_statement_sha256": "960b608a6dddb693d1768c51d7ff9d2e5afdd67219673dbf6007d773b7488876",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For every trace-zero diagonal of size at least three, ordinary degree and monicity hold over any field.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribedDiagPoly_degree_and_monic_nonvacuous"
+    },
+    {
+      "id": "C11.2",
+      "claim_id": "C11.2",
+      "is_main": false,
+      "informal_statement": "For n at least 3 the zero-diagonal polynomial Z_n is monic of degree (n-1)^2.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic",
+      "lean_statement_sha256": "b7147583c3e7dd090511f002c76d6939f3a8f2d91914676f736b1845fa3f1bc7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The field-independent zero specialization is monic of degree (n−1)² for n ≥ 3.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.zeroDiagPoly_degree_and_monic_nonvacuous"
+    },
+    {
+      "id": "C11.3",
+      "claim_id": "C11.3",
+      "is_main": false,
+      "informal_statement": "For zero diagonal sum the degree is (n-1)^2 for every n at least 1. The leading coefficient is 1, except 2 at n = 2 and d = 0.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+      "lean_statement_sha256": "399d042b17222d520455d429502d3cd0f603b745ef4ce5e90aae195c78cdf5fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The simultaneous natural degree and leading coefficient cover all positive sizes. Only n=2 and d=0 gives coefficient 2. All other leading coefficients are 1.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.exists_regular_nilpotent_prescribed_diag_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and zero diagonal sum X^binom(n-1,2) divides the counting polynomial, and the coefficient of that power is (-1)^(n-1) (n-1)!.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff",
+      "lean_statement_sha256": "772f2a8f44f7177249cb8411592f986274cc558c9a795795d9105d86f405c14a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Vanishing of every lower coefficient is equivalent to divisibility by the stated power. The coefficient there is the nonzero signed factorial in ℤ.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribedDiagPoly_lowest_coeff_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "For n at least 4 and zero diagonal sum the n-3 coefficients below the leading one vanish, and the next one is the number of zero entries of d.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap",
+      "lean_statement_sha256": "5ced106297fdbc0c5bd2adfd6d9696d5f5f2135d04be9df2b2a1aa50ee880266",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "With the degree and monicity in C11, the zero coefficients at drops 1 through n−3 and the zero-entry count at drop n−2 give exactly the stated polynomial remainder bound.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribedDiagPoly_spectral_gap_nonvacuous"
+    },
+    {
+      "id": "C14",
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "For n at least 5 and zero diagonal sum the coefficient of X^((n-1)^2-(n-1)) is -n.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff",
+      "lean_statement_sha256": "15a4446c8e08411cecfdcb697771ada294c2f2a0ecf443905db44bf985b15c56",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The integer coefficient at drop n−1 is −n for n ≥ 5.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribedDiagPoly_next_coeff_nonvacuous"
+    },
+    {
+      "id": "C15.1",
+      "claim_id": "C15.1",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and zero diagonal sum the counting polynomial vanishes at X = 1 to order exactly n-r, where r is the largest number of blocks of a zero-sum partition, and its leading coefficient there is positive.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one",
+      "lean_statement_sha256": "83823e456433ebb1e507d8743013e70aebd047d0cfc70b896ecf793eb3056425",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Factoring out the indicated power leaves a polynomial with the specified maximal-partition sum as its positive value at 1. This proves exact order.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.exists_regular_nilpotent_prescribed_diag_nonvacuous"
+    },
+    {
+      "id": "C15.2",
+      "claim_id": "C15.2",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and zero diagonal sum the counting polynomial at X = 1 is 1 if d = 0 and 0 otherwise.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_eval_one",
+      "lean_statement_sha256": "751363c4fb87a24c22d3e977a579a38f77184111f7ca3f61e2f527babd53548a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Evaluation at 1 gives the indicator of d=0, including its zero-diagonal specialization.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribedDiagPoly_eval_one_nonvacuous"
+    },
+    {
+      "id": "C16.1",
+      "claim_id": "C16.1",
+      "is_main": false,
+      "informal_statement": "For zero diagonal sum, over every extension field, the zeros of (e_2, ..., e_n) are the nilpotent matrices with diagonal d.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_zeros",
+      "lean_statement_sha256": "4eb6eb740874737784eab2c71cd609c0603235b69a20789f24fab65c9daa3cfc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For matrices with the given diagonal over every extension, vanishing of all elements of the coefficient ideal is equivalent to A^n=0 under trace zero.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.nilpotentIdeal_zeros_nonvacuous"
+    },
+    {
+      "id": "C16.2",
+      "claim_id": "C16.2",
+      "is_main": false,
+      "informal_statement": "For n at least 3 and zero diagonal sum the coordinate ring stays a domain after every field extension.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_geometrically_integral",
+      "lean_statement_sha256": "b4260869b94928455ae2adb2404f950b28d5825f1b6a28c62d08d563ff4cc278",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The actual quotient tensored with every extension is a domain for n ≥ 3. This gives geometric integrality in C17 and geometric irreducibility in C16.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.nilpotentCoordRing_geometrically_integral_nonvacuous"
+    },
+    {
+      "id": "C16.3",
+      "claim_id": "C16.3",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and zero diagonal sum the coordinate ring has dimension (n-1)^2 and codimension n-1.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension",
+      "lean_statement_sha256": "1bd4f9b9ea39bb4fcb215333d3f8e4bcb797029cb8a235d6d6f01f3839b9643b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The quotient dimension is (n−1)² and the ambient dimension exceeds it by n−1. The defining ideal has n−1 displayed generators, giving the complete intersection in the source convention.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.exists_regular_nilpotent_prescribed_diag_nonvacuous"
+    },
+    {
+      "id": "C17.3",
+      "claim_id": "C17.3",
+      "is_main": false,
+      "informal_statement": "For n at least 3 and zero diagonal sum the smooth locus is the nonempty locus where the (n-1)st power is nonzero.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus",
+      "lean_statement_sha256": "3f686994aac0d80886c6e2c02eb935efab0401c4fa15d840e5f70a382268ec64",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "At each prime some entry of the universal (n−1)st power survives exactly on the smooth locus. The theorem also asserts nonemptiness.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribedDiagPoly_degree_and_monic_nonvacuous"
+    },
+    {
+      "id": "C17.4",
+      "claim_id": "C17.4",
+      "is_main": false,
+      "informal_statement": "Over every field, if n is at least 1 and the diagonal sum is zero, a nilpotent matrix with diagonal d and nonzero (n-1)st power exists.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag",
+      "lean_statement_sha256": "3d7366fe4086ea4bed9af59d88c798745588449816bb2b2e3980f3b30897ea79",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "A regular nilpotent with the requested diagonal exists over the base field itself in every characteristic and every positive size under trace zero.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.exists_regular_nilpotent_prescribed_diag_nonvacuous"
+    },
+    {
+      "id": "C18.1",
+      "claim_id": "C18.1",
+      "is_main": false,
+      "informal_statement": "Over every field, a 2 by 2 matrix with diagonal (a,-a) and off-diagonal entries b and c is nilpotent exactly when bc = -a^2.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.nilpotent_2x2_iff",
+      "lean_statement_sha256": "6aacf9b28ba7fece993013bc867f3d7d2964b112cf793d4090c0607b549ff979",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The trace condition gives diagonal (a,−a) and nilpotency is equivalent to bc=−a², including characteristic two.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.nilpotent_2x2_iff_nonvacuous"
+    },
+    {
+      "id": "C18.2",
+      "claim_id": "C18.2",
+      "is_main": false,
+      "informal_statement": "For n = 2 and d = 0 the scheme bc = 0 is the union of two lines.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.two_by_two_zero_diag_two_lines",
+      "lean_statement_sha256": "40a8bbb7cdd762a68f58bb84fa8ef9444c6e34298de4a335430a34c3a6d7029d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The ideal is (bc), with distinct minimal primes (b) and (c) and dimension one for each corresponding quotient.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.two_by_two_zero_diag_two_lines_nonvacuous"
+    },
+    {
+      "id": "C18.3",
+      "claim_id": "C18.3",
+      "is_main": false,
+      "informal_statement": "For n = 2 and d = (a,-a) with a nonzero the scheme bc = -a^2 is a smooth, geometrically integral curve isomorphic to the multiplicative group.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.two_by_two_nonzero_diag",
+      "lean_statement_sha256": "51b10907c67d58140e1c1002b9789c440bfa15b1d85f32b845ee05ee71bf4572",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "When a ≠ 0 the quotient is a Laurent polynomial algebra, smooth everywhere, one-dimensional and a domain after every field extension.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.two_by_two_nonzero_diag_nonvacuous"
+    },
+    {
+      "id": "C19.1",
+      "claim_id": "C19.1",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and generic d the count is q^binom(n-1,2) c_n(q).",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph",
+      "lean_statement_sha256": "fd64f68836cb6baa949c77fe5dcc35773f7131fea726a85770acf6c1c770fd4d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Genericity imposes trace zero and excludes every nonempty proper zero-sum subset. Only the one-block graph contribution remains.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.generic_diag_formula_nonvacuous"
+    },
+    {
+      "id": "C19.2",
+      "claim_id": "C19.2",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and generic d (zero sum, and no proper nonempty subset of zero sum) the count is q^binom(n-1,2) (q-1)^(n-1) J_n(q).",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula",
+      "lean_statement_sha256": "2d91667c5849bd65166036efc7309cd944ce128c34392cf8cdcce5286e2d074f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The generic count equals the second expression with the tree enumerator and the full factor (q−1)^(n−1).",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.generic_diag_formula_nonvacuous"
+    },
+    {
+      "id": "C20.1",
+      "claim_id": "C20.1",
+      "is_main": false,
+      "informal_statement": "Diagonal conjugation preserves the matrices counted.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.torusConj_preserves",
+      "lean_statement_sha256": "11ff58be76c62e7be08e5ff865137c1469122515c2d521bdfb7700bff316744b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Conjugation preserves the diagonal and the nilpotency equation. The action laws are implemented by torusMulAction.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.torusConj_preserves_nonvacuous"
+    },
+    {
+      "id": "C20.2",
+      "claim_id": "C20.2",
+      "is_main": false,
+      "informal_statement": "For generic d only scalars fix a nilpotent matrix with diagonal d, so the projective torus acts freely.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free",
+      "lean_statement_sha256": "5688cba0d689866da4fc59a1f6f10a8576737fb7a03eb9294d09ef80ee63fe26",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The stabilizer consists exactly of the constant tuples of units. These are precisely the scalars divided out in the projective action.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.generic_diag_torus_free_nonvacuous"
+    },
+    {
+      "id": "C20.3",
+      "claim_id": "C20.3",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and generic d the torus has q^binom(n-1,2) J_n(q) orbits.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+      "lean_statement_sha256": "10c0938e89143c60629db9aaa3381268a6d901b1e90776c58c7dae54b286a464",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The conjugacy quotient counts full torus orbits, which coincide with projective orbits since scalars act trivially. The cardinal equals the stated tree expression.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.generic_diag_formula_nonvacuous"
+    },
+    {
+      "id": "C21.1",
+      "claim_id": "C21.1",
+      "is_main": false,
+      "informal_statement": "For n at least 1 the count depends only on q and the zero-sum index sets of d.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_subset_invariance",
+      "lean_statement_sha256": "e6fa39a3a3b16974284aa2bf5d398e0a7bec496e0cf7ee4a68960a6a1bf7bb5c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Agreement on every subset suffices even across fields of equal order.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_subset_invariance_nonvacuous"
+    },
+    {
+      "id": "C21.2",
+      "claim_id": "C21.2",
+      "is_main": false,
+      "informal_statement": "For n at least 1 the count depends only on q and the zero-sum partitions of d.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_partition_invariance",
+      "lean_statement_sha256": "424a8d52e45446c11c7091a3309c083cd4a1ca42276ed24f233720f7f4c592bd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Agreement on the admissibility of each partition suffices even across fields of equal order.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_partition_invariance_nonvacuous"
+    },
+    {
+      "id": "C21.3",
+      "claim_id": "C21.3",
+      "is_main": false,
+      "informal_statement": "Permuting the diagonal does not change the count.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_perm_invariance",
+      "lean_statement_sha256": "2c7252ad6d7671cde97653fe434f21b99e1f9ebd0507e32c15f2a1f56821d3d4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Precomposing by any permutation preserves the count without a trace restriction.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_perm_invariance_nonvacuous"
+    },
+    {
+      "id": "C21.4",
+      "claim_id": "C21.4",
+      "is_main": false,
+      "informal_statement": "Scaling the diagonal by a nonzero scalar does not change the count.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_smul_invariance",
+      "lean_statement_sha256": "26af26d1985100c43853224cc8e808eb501aab029dc0508812e3eed0efebad2f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Every nonzero scalar preserves the count without a trace restriction.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_smul_invariance_nonvacuous"
+    },
+    {
+      "id": "C22.1",
+      "claim_id": "C22.1",
+      "is_main": false,
+      "informal_statement": "For n at least 1, if every zero-sum partition of d is one of d' and d' has at least one more, then the count for d' is strictly larger.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_strict_mono",
+      "lean_statement_sha256": "637490096fa545ba3b2723d7561cddbf256f619186728d8cc4be7b672bf5d299",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Inclusion plus an admissible partition in the difference expresses proper inclusion and gives a strict count inequality.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_strict_mono_nonvacuous"
+    },
+    {
+      "id": "C22.2",
+      "claim_id": "C22.2",
+      "is_main": false,
+      "informal_statement": "For n at least 1 and zero diagonal sum the count is at least q^binom(n-1,2) (q-1)^(n-1) J_n(q), with equality exactly when d is generic.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic",
+      "lean_statement_sha256": "b7c429420b6635e3a2dd542271404a8ef5f1aafc21cb402a364fc0a0d8d44161",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For trace zero the lower bound holds with equality exactly for a generic diagonal. No existence assumption on generic diagonals is needed.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_ge_generic_nonvacuous"
+    },
+    {
+      "id": "C22.3",
+      "claim_id": "C22.3",
+      "is_main": false,
+      "informal_statement": "For n at least 2 the zero diagonal, and only it, has the largest count.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_le_zeroDiag",
+      "lean_statement_sha256": "3d25a7038cfd7a2f2d08f1593ba17e0e29edef440bce2d66159007bb69f927bd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For n ≥ 2 the upper bound and equality precisely at zero hold for every diagonal.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_le_zeroDiag_nonvacuous"
+    },
+    {
+      "id": "C23",
+      "claim_id": "C23",
+      "is_main": false,
+      "informal_statement": "$\\sum_{d \\in \\mathbb{F}_q^n} N(d) = q^{n^2 - n}$.",
+      "lean_theorem": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total",
+      "lean_statement_sha256": "b44adc7362e0830923149a9091a9120071b4210351d170c04c78aa3f64db0233",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The sum is over all functions from the index set to the field and equals the unrestricted nilpotent count, also at size zero.",
+      "nonvacuous_witness": "NilpotentMatricesPrescribedDiagonalCount.Sanity.prescribed_diag_sum_total_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.TorusConj",
+      "kind": "division_operator",
+      "justification": "Each diagonal parameter belongs to Kˣ. Its image in K is nonzero, so field inversion is genuine."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly",
+      "kind": "nat_truncating_sub",
+      "justification": "The weight X−1 uses subtraction in ℤ[X]. The static match involves no natural subtraction."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly",
+      "kind": "nat_truncating_sub",
+      "justification": "The theorem requires m ≥ 1. Thus m−1 is exact and is zero on the one-vertex tree."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence",
+      "kind": "nat_truncating_sub",
+      "justification": "The index interval 1 ≤ k ≤ m ensures m−1, k−1 and m−k are nonnegative, including the k=m endpoint."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag",
+      "kind": "nat_truncating_sub",
+      "justification": "The witness has n ≥ 1. At n=1 its zeroth power is the nonzero identity."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count",
+      "kind": "nat_truncating_sub",
+      "justification": "For each natural size m, m² ≥ m, with exponent zero for m=0 and m=1."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula",
+      "kind": "nat_truncating_sub",
+      "justification": "The hypothesis n ≥ 1 protects both n−1 exponents. The factor q−1 is computed in ℤ with q ≥ 2."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound n ≥ 1 makes the binomial upper argument n−1 exact."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free",
+      "kind": "division_operator",
+      "justification": "Every entry of t is a unit, so the diagonal inverse has no zero denominator."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+      "kind": "junk_value_api",
+      "justification": "The matrices form a finite subtype over a finite field. The quotient is finite and hquot in Torus.lean identifies its cardinal with the orbit cardinal."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+      "kind": "nat_truncating_sub",
+      "justification": "The orbit count requires n ≥ 1, including the trivial action modulo scalars at n=1."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts",
+      "kind": "junk_value_api",
+      "justification": "For trace zero and n ≥ 1 the indiscrete partition qualifies. The finite supremum is attained, so the empty-family default cannot determine the order."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension",
+      "kind": "nat_truncating_sub",
+      "justification": "The dimension theorem assumes n ≥ 1. Both dimension and codimension use the exact n−1, including zero at n=1."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus",
+      "kind": "nat_truncating_sub",
+      "justification": "The smooth locus theorem assumes n ≥ 3. The tested power n−1 is positive."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal",
+      "kind": "nat_truncating_sub",
+      "justification": "Fin (n−1) indexes precisely degrees 0 through n−2 for n ≥ 2. It is empty at sizes 0 and 1, with trace handled separately."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent",
+      "kind": "nat_truncating_sub",
+      "justification": "The unequal pairs are a subset of the pairs i<j. Their count is at most choose(n,2) ≤ n²−n for every natural n."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly",
+      "kind": "nat_truncating_sub",
+      "justification": "For positive n each partition covers a nonempty set, so n−1 and the block count minus one are nonnegative. The formula excludes n=0."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic",
+      "kind": "nat_truncating_sub",
+      "justification": "The monicity statement requires n ≥ 3, so the degree uses an exact n−1."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff",
+      "kind": "nat_truncating_sub",
+      "justification": "The trace-zero statement requires n ≥ 1. At n=1 the factorial and the sign use exponent or argument zero."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+      "kind": "junk_value_api",
+      "justification": "The simultaneous leading coefficient is 1 or 2 in ℤ. This excludes the zero polynomial and its default natural degree."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural degree formula requires n ≥ 1 and includes the constant polynomial at n=1."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff",
+      "kind": "nat_truncating_sub",
+      "justification": "With n ≥ 5 the index (n−1)²−(n−1) equals (n−1)(n−2) without truncation."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one",
+      "kind": "nat_truncating_sub",
+      "justification": "A partition has at most n nonempty blocks. For a singleton the natural exponent gives 1⁰=1, equal to the singleton Cayley weight 1⁻¹. Larger blocks have size at least two."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap",
+      "kind": "nat_truncating_sub",
+      "justification": "For n ≥ 4, j ≤ n−3 and n−2 are bounded by (n−1)². All coefficient indices and range bounds are exact."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic",
+      "kind": "nat_truncating_sub",
+      "justification": "The trace-zero bound uses n ≥ 1, so n−1 is exact. The subtraction q−1 takes place in ℤ."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula",
+      "kind": "division_operator",
+      "justification": "The integer n(n−3) is even. Division by 2 is exact and the rational base q ≥ 2 permits exponent −1 at n=1,2."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula",
+      "kind": "nat_truncating_sub",
+      "justification": "The cast precedes the subtraction. The numerator is in ℤ and retains its negative sign for n=1,2."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total",
+      "kind": "nat_truncating_sub",
+      "justification": "The exponent n²−n is nonnegative for all natural n. At n=0 there is one empty diagonal and one empty matrix."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.spanningSubgraphCount",
+      "kind": "nat_truncating_sub",
+      "justification": "For n ≥ 1 a graph has at least one component, counting isolated vertices. The exponent choose(n−1,2)+c−1 equals choose(n,2)−n+c, and q−1 is integral."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly",
+      "kind": "nat_truncating_sub",
+      "justification": "At positive size the vertex set and every partition of it are nonempty. Both predecessor operations are exact on the asserted range."
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic",
+      "kind": "nat_truncating_sub",
+      "justification": "The zero-diagonal monicity theorem requires n ≥ 3. Its degree (n−1)² uses exact subtraction."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
+}

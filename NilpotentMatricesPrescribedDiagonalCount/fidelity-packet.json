@@ -1,0 +1,677 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag",
+      "type": "{K : Type u_1} → [AddCommMonoid K] → {n : ℕ} → (Fin n → K) → Prop",
+      "value": "fun {K : Type u_1} [AddCommMonoid K] {n : ℕ} (d : Fin n → K) =>\n  ∑ i : Fin n, d i = 0 ∧ ∀ (S : Finset (Fin n)), S.Nonempty → S ≠ Finset.univ → ∑ i ∈ S, d i ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.IsTreeInversion",
+      "type": "{m : ℕ} → 0 < m → SimpleGraph (Fin m) → Fin m → Fin m → Prop",
+      "value": "fun {m : ℕ} (hm : 0 < m) (T : SimpleGraph (Fin m)) (v u : Fin m) =>\n  ↑v ≠ 0 ∧ u < v ∧ ∃ (p : T.Walk ⟨0, hm⟩ u), p.IsPath ∧ v ∈ p.support",
+      "value_typed": "fun {m : ℕ} (hm : 0 < m) (T : SimpleGraph (Fin m)) (v u : Fin m) =>\n  (↑v : ℕ) ≠ 0 ∧ u < v ∧ ∃ (p : T.Walk ⟨0, hm⟩ u), p.IsPath ∧ v ∈ p.support"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition",
+      "type": "{K : Type u_1} → [AddCommMonoid K] → {n : ℕ} → (Fin n → K) → Finpartition Finset.univ → Prop",
+      "value": "fun {K : Type u_1} [AddCommMonoid K] {n : ℕ} (d : Fin n → K) (σ : Finpartition Finset.univ) =>\n  ∀ C ∈ σ.parts, ∑ i ∈ C, d i = 0"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing",
+      "type": "{F : Type u_1} → [Field F] → {n : ℕ} → (Fin n → F) → Type u_1",
+      "value": "fun {F : Type u_1} [Field F] {n : ℕ} (d : Fin n → F) =>\n  MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F ⧸\n    NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.OffDiag",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => { p : Fin n × Fin n // p.1 ≠ p.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.TorusConj",
+      "type": "{K : Type u_1} → [Field K] → {n : ℕ} → Matrix (Fin n) (Fin n) K → Matrix (Fin n) (Fin n) K → Prop",
+      "value": "fun {K : Type u_1} [Field K] {n : ℕ} (A B : Matrix (Fin n) (Fin n) K) =>\n  ∃ (t : Fin n → Kˣ),\n    B = (Matrix.diagonal fun (i : Fin n) => ↑(t i)) * A * Matrix.diagonal fun (i : Fin n) => (↑(t i))⁻¹",
+      "value_typed": "fun {K : Type u_1} [Field K] {n : ℕ} (A B : Matrix (Fin n) (Fin n) K) =>\n  ∃ (t : Fin n → Kˣ),\n    B = (Matrix.diagonal fun (i : Fin n) => (↑(t i) : K)) * A * Matrix.diagonal fun (i : Fin n) => (↑(t i) : K)⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (m : ℕ) => ∑ G : SimpleGraph (Fin m) with G.Connected, (Polynomial.X - 1) ^ G.edgeFinset.card"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.distinctPairs",
+      "type": "{K : Type u_1} → [Field K] → {n : ℕ} → (Fin n → K) → ℕ",
+      "value": "fun {K : Type u_1} [Field K] {n : ℕ} (t : Fin n → K) => {p : Fin n × Fin n | p.1 < p.2 ∧ t p.1 ≠ t p.2}.card"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.genericMatrix",
+      "type": "{F : Type u_1} →\n  [inst : Field F] →\n    {n : ℕ} → (Fin n → F) → Matrix (Fin n) (Fin n) (MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F)",
+      "value": "fun {F : Type u_1} [Field F] {n : ℕ} (d : Fin n → F) =>\n  Matrix.of fun (i j : Fin n) => if h : i ≠ j then MvPolynomial.X ⟨(i, j), h⟩ else MvPolynomial.C (d i)",
+      "value_typed": "fun {F : Type u_1} [Field F] {n : ℕ} (d : Fin n → F) =>\n  (Matrix.of :\n      (Fin n → Fin n → MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F) →\n        Matrix (Fin n) (Fin n) (MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F))\n    fun (i j : Fin n) =>\n    if h : i ≠ j then MvPolynomial.X ⟨(i, j), h⟩\n    else (MvPolynomial.C : F → MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F) (d i)"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts",
+      "type": "{K : Type u_1} → [AddCommMonoid K] → {n : ℕ} → (Fin n → K) → ℕ",
+      "value": "fun {K : Type u_1} [AddCommMonoid K] {n : ℕ} (d : Fin n → K) =>\n  {σ : Finpartition Finset.univ | NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ}.sup\n    fun (σ : Finpartition Finset.univ) => σ.parts.card"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCount",
+      "type": "(K : Type u_1) → [Field K] → [Fintype K] → ℕ → ℕ",
+      "value": "fun (K : Type u_1) [Field K] [Fintype K] (n : ℕ) => Fintype.card { A : Matrix (Fin n) (Fin n) K // A ^ n = 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal",
+      "type": "{F : Type u_1} →\n  [inst : Field F] → {n : ℕ} → (Fin n → F) → Ideal (MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F)",
+      "value": "fun {F : Type u_1} [Field F] {n : ℕ} (d : Fin n → F) =>\n  Ideal.span\n    (Set.range fun (k : Fin (n - 1)) => (NilpotentMatricesPrescribedDiagonalCount.genericMatrix d).charpoly.coeff ↑k)",
+      "value_typed": "fun {F : Type u_1} [Field F] {n : ℕ} (d : Fin n → F) =>\n  Ideal.span\n    (Set.range fun (k : Fin (n - 1)) =>\n      ((NilpotentMatricesPrescribedDiagonalCount.genericMatrix d).charpoly.coeff :\n          ℕ → MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F)\n        (↑k : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount",
+      "type": "(K : Type u_1) → [Field K] → [Fintype K] → {n : ℕ} → (Fin n → K) → ℕ",
+      "value": "fun (K : Type u_1) [Field K] [Fintype K] {n : ℕ} (d : Fin n → K) =>\n  Fintype.card { A : Matrix (Fin n) (Fin n) K // A ^ n = 0 ∧ A.diag = d }"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly",
+      "type": "{K : Type u_1} → [AddCommMonoid K] → {n : ℕ} → (Fin n → K) → Polynomial ℤ",
+      "value": "fun {K : Type u_1} [AddCommMonoid K] {n : ℕ} (d : Fin n → K) =>\n  Polynomial.X ^ (n - 1).choose 2 *\n    ∑ σ : Finpartition Finset.univ with NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ,\n      Polynomial.X ^ (σ.parts.card - 1) * ∏ C ∈ σ.parts, NilpotentMatricesPrescribedDiagonalCount.connGraphPoly C.card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.spanningSubgraphCount",
+      "type": "(K : Type u_1) → [Field K] → [Fintype K] → {n : ℕ} → (Fin n → K) → ℤ",
+      "value": "fun (K : Type u_1) [Field K] [Fintype K] {n : ℕ} (d : Fin n → K) =>\n  ∑ G : SimpleGraph (Fin n),\n    if ∀ (c : G.ConnectedComponent), ∑ i : Fin n with G.connectedComponentMk i = c, d i = 0 then\n      ↑(Fintype.card K) ^ ((n - 1).choose 2 + (Fintype.card G.ConnectedComponent - 1)) *\n        (↑(Fintype.card K) - 1) ^ G.edgeFinset.card\n    else 0",
+      "value_typed": "fun (K : Type u_1) [Field K] [Fintype K] {n : ℕ} (d : Fin n → K) =>\n  ∑ G : SimpleGraph (Fin n),\n    if ∀ (c : G.ConnectedComponent), ∑ i : Fin n with G.connectedComponentMk i = c, d i = 0 then\n      (↑(Fintype.card K) : ℤ) ^ ((n - 1).choose 2 + (Fintype.card G.ConnectedComponent - 1)) *\n        ((↑(Fintype.card K) : ℤ) - 1) ^ G.edgeFinset.card\n    else 0"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.treeInvCount",
+      "type": "{m : ℕ} → 0 < m → SimpleGraph (Fin m) → ℕ",
+      "value": "fun {m : ℕ} (hm : 0 < m) (T : SimpleGraph (Fin m)) =>\n  Fintype.card { p : Fin m × Fin m // NilpotentMatricesPrescribedDiagonalCount.IsTreeInversion hm T p.1 p.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => 0\n  | m.succ =>\n    ∑ T : SimpleGraph (Fin (m + 1)) with T.IsTree,\n      Polynomial.X ^ NilpotentMatricesPrescribedDiagonalCount.treeInvCount ⋯ T"
+    },
+    {
+      "equations": [
+        {
+          "name": "NilpotentMatricesPrescribedDiagonalCount.universalMatrix.eq_1",
+          "statement": "∀ {F : Type u_1} [inst : Field F] {n : ℕ} (d : Fin n → F), NilpotentMatricesPrescribedDiagonalCount.universalMatrix d = (NilpotentMatricesPrescribedDiagonalCount.genericMatrix d).map (⇑(Ideal.Quotient.mk (NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d)) : MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F → MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F ⧸ NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d)"
+        }
+      ],
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.universalMatrix",
+      "type": "{F : Type u_1} →\n  [inst : Field F] →\n    {n : ℕ} → (d : Fin n → F) → Matrix (Fin n) (Fin n) (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d)",
+      "value": "fun {F : Type u_1} [Field F] {n : ℕ} (d : Fin n → F) =>\n  (NilpotentMatricesPrescribedDiagonalCount.genericMatrix d).map\n    ⇑(Ideal.Quotient.mk (NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d))",
+      "value_typed": "fun {F : Type u_1} [Field F] {n : ℕ} (d : Fin n → F) =>\n  (NilpotentMatricesPrescribedDiagonalCount.genericMatrix d).map\n    (⇑(Ideal.Quotient.mk (NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d)) :\n      MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F →\n        MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F ⧸\n          NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d)"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount",
+      "type": "(K : Type u_1) → [Field K] → [Fintype K] → ℕ → ℕ",
+      "value": "fun (K : Type u_1) [Field K] [Fintype K] (n : ℕ) =>\n  NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K fun (x : Fin n) => 0"
+    },
+    {
+      "kind": "def",
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (n : ℕ) =>\n  Polynomial.X ^ (n - 1).choose 2 *\n    ∑ σ : Finpartition Finset.univ,\n      Polynomial.X ^ (σ.parts.card - 1) * ∏ C ∈ σ.parts, NilpotentMatricesPrescribedDiagonalCount.connGraphPoly C.card"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.TorusConj",
+      "details": [
+        "Inv.inv"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free",
+      "details": [
+        "Inv.inv"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.spanningSubgraphCount",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_eq_treeInversionPoly",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → NilpotentMatricesPrescribedDiagonalCount.connGraphPoly m = (Polynomial.X - 1) ^ (m - 1) * NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly m",
+      "statement_sha256": "ea621119a085385f27ac13b13521a824da9ff12557cb49ccbf99a6b79baf3a86"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_one",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly 1 = 1",
+      "statement_sha256": "456fbc1d39c6ee2578084d6bcf4e9a309588c9e2c3cc10c2c3ca7afd6bdddcb2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → Polynomial ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_recurrence",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → Polynomial.X ^ m.choose 2 = ∑ k ∈ Finset.Icc 1 m, ↑((m - 1).choose (k - 1)) * NilpotentMatricesPrescribedDiagonalCount.connGraphPoly k * Polynomial.X ^ (m - k).choose 2",
+      "statement_sha256": "341b634678ed0c2ace5d98a92ff41d739b9748efaeea41f1be540fde08000124",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → Polynomial.X ^ m.choose 2 = ∑ k ∈ Finset.Icc 1 m, (↑((m - 1).choose (k - 1)) : Polynomial ℤ) * NilpotentMatricesPrescribedDiagonalCount.connGraphPoly k * Polynomial.X ^ (m - k).choose 2"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_three",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly 3 = (Polynomial.X - 1) ^ 2 * (Polynomial.X + 2)",
+      "statement_sha256": "31c67510478a0acd3ea65d104982790c575147187ceb44cd8cdb1db10143ad58"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly_two",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.connGraphPoly 2 = Polynomial.X - 1",
+      "statement_sha256": "4ab562317252dc5afb8c5a12fd997add3081c9307caff01cc74228d005033cdb"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.exists_regular_nilpotent_prescribed_diag",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → ∃ (A : Matrix (Fin n) (Fin n) K), A ^ n = 0 ∧ A ^ (n - 1) ≠ 0 ∧ A.diag = d",
+      "statement_sha256": "3d7366fe4086ea4bed9af59d88c798745588449816bb2b2e3980f3b30897ea79"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.fine_herstein_count",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] (m : ℕ), NilpotentMatricesPrescribedDiagonalCount.nilpotentCount K m = Fintype.card K ^ (m * m - m)",
+      "statement_sha256": "00d4b2430849911b2c19d1e8a9750aaf71197ebd5043496cb9b662742556959d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → ↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) = ↑(Fintype.card K) ^ (n - 1).choose 2 * (↑(Fintype.card K) - 1) ^ (n - 1) * Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n)",
+      "statement_sha256": "2d91667c5849bd65166036efc7309cd944ce128c34392cf8cdcce5286e2d074f",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) : ℤ) = (↑(Fintype.card K) : ℤ) ^ (n - 1).choose 2 * ((↑(Fintype.card K) : ℤ) - 1) ^ (n - 1) * Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_formula_connGraph",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → ↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) = ↑(Fintype.card K) ^ (n - 1).choose 2 * Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.connGraphPoly n)",
+      "statement_sha256": "fd64f68836cb6baa949c77fe5dcc35773f7131fea726a85770acf6c1c770fd4d",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) : ℤ) = (↑(Fintype.card K) : ℤ) ^ (n - 1).choose 2 * Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.connGraphPoly n)"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_free",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ} (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → ∀ (A : Matrix (Fin n) (Fin n) K), A ^ n = 0 → A.diag = d → ∀ (t : Fin n → Kˣ), ((Matrix.diagonal fun (i : Fin n) => ↑(t i)) * A * Matrix.diagonal fun (i : Fin n) => (↑(t i))⁻¹) = A ↔ ∀ (i j : Fin n), t i = t j",
+      "statement_sha256": "5688cba0d689866da4fc59a1f6f10a8576737fb7a03eb9294d09ef80ee63fe26",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] {n : ℕ} (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → ∀ (A : Matrix (Fin n) (Fin n) K), A ^ n = 0 → A.diag = d → ∀ (t : Fin n → Kˣ), ((Matrix.diagonal fun (i : Fin n) => (↑(t i) : K)) * A * Matrix.diagonal fun (i : Fin n) => (↑(t i) : K)⁻¹) = A ↔ ∀ (i j : Fin n), t i = t j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.generic_diag_torus_orbit_count",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → ↑(Nat.card (Quot fun (A B : { A : Matrix (Fin n) (Fin n) K // A ^ n = 0 ∧ A.diag = d }) => NilpotentMatricesPrescribedDiagonalCount.TorusConj ↑A ↑B)) = ↑(Fintype.card K) ^ (n - 1).choose 2 * Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n)",
+      "statement_sha256": "10c0938e89143c60629db9aaa3381268a6d901b1e90776c58c7dae54b286a464",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d → (↑(Nat.card (Quot fun (A B : { A : Matrix (Fin n) (Fin n) K // A ^ n = 0 ∧ A.diag = d }) => NilpotentMatricesPrescribedDiagonalCount.TorusConj (↑A : Matrix (Fin n) (Fin n) K) (↑B : Matrix (Fin n) (Fin n) K))) : ℤ) = (↑(Fintype.card K) : ℤ) ^ (n - 1).choose 2 * Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → WithBot ℕ∞"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_dimension",
+      "statement": "∀ {F : Type u_1} [inst : Field F] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → F), ∑ i : Fin n, d i = 0 → ringKrullDim (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d) = ↑((n - 1) ^ 2) ∧ ringKrullDim (MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F) = ringKrullDim (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d) + ↑(n - 1)",
+      "statement_sha256": "1bd4f9b9ea39bb4fcb215333d3f8e4bcb797029cb8a235d6d6f01f3839b9643b",
+      "statement_typed": "∀ {F : Type u_1} [inst : Field F] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → F), ∑ i : Fin n, d i = 0 → ringKrullDim (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d) = (↑((n - 1) ^ 2) : WithBot ℕ∞) ∧ ringKrullDim (MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F) = ringKrullDim (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d) + (↑(n - 1) : WithBot ℕ∞)"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_geometrically_integral",
+      "statement": "∀ {F : Type u_1} [inst : Field F] {n : ℕ}, 3 ≤ n → ∀ (d : Fin n → F), ∑ i : Fin n, d i = 0 → ∀ (L : Type u_2) [inst_1 : Field L] [inst_2 : Algebra F L], IsDomain (TensorProduct F L (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d))",
+      "statement_sha256": "b4260869b94928455ae2adb2404f950b28d5825f1b6a28c62d08d563ff4cc278"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.nilpotentCoordRing_smoothLocus",
+      "statement": "∀ {F : Type u_1} [inst : Field F] {n : ℕ}, 3 ≤ n → ∀ (d : Fin n → F), ∑ i : Fin n, d i = 0 → Algebra.smoothLocus F (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d) = {p : PrimeSpectrum (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d) | ∃ (i : Fin n) (j : Fin n), (NilpotentMatricesPrescribedDiagonalCount.universalMatrix d ^ (n - 1)) i j ∉ p.asIdeal} ∧ (Algebra.smoothLocus F (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing d)).Nonempty",
+      "statement_sha256": "3f686994aac0d80886c6e2c02eb935efab0401c4fa15d840e5f70a382268ec64"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal_zeros",
+      "statement": "∀ {F : Type u_1} {L : Type u_2} [inst : Field F] [inst_1 : Field L] [inst_2 : Algebra F L] {n : ℕ} (d : Fin n → F), ∑ i : Fin n, d i = 0 → ∀ (A : Matrix (Fin n) (Fin n) L), (A.diag = fun (i : Fin n) => (algebraMap F L) (d i)) → ((∀ f ∈ NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d, (MvPolynomial.aeval fun (p : NilpotentMatricesPrescribedDiagonalCount.OffDiag n) => A (↑p).1 (↑p).2) f = 0) ↔ A ^ n = 0)",
+      "statement_sha256": "4eb6eb740874737784eab2c71cd609c0603235b69a20789f24fab65c9daa3cfc",
+      "statement_typed": "∀ {F : Type u_1} {L : Type u_2} [inst : Field F] [inst_1 : Field L] [inst_2 : Algebra F L] {n : ℕ} (d : Fin n → F), ∑ i : Fin n, d i = 0 → ∀ (A : Matrix (Fin n) (Fin n) L), (A.diag = fun (i : Fin n) => (algebraMap F L : F → L) (d i)) → ((∀ f ∈ NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal d, (MvPolynomial.aeval fun (p : NilpotentMatricesPrescribedDiagonalCount.OffDiag n) => A (↑p : Fin n × Fin n).1 (↑p : Fin n × Fin n).2 : MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag n) F → L) f = 0) ↔ A ^ n = 0)"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.nilpotent_2x2_iff",
+      "statement": "∀ {K : Type u_1} [inst : Field K] (A : Matrix (Fin 2) (Fin 2) K), A 0 0 + A 1 1 = 0 → (A ^ 2 = 0 ↔ A 0 1 * A 1 0 = -A 0 0 ^ 2)",
+      "statement_sha256": "6aacf9b28ba7fece993013bc867f3d7d2964b112cf793d4090c0607b549ff979"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.no_zeroSumPartition_of_trace_ne_zero",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ} (d : Fin n → K), ∑ i : Fin n, d i ≠ 0 → ∀ (σ : Finpartition Finset.univ), ¬NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ",
+      "statement_sha256": "646e93174cfe930b8a7bba0a8d51dc317729d711d26b1c53c12588ead23ea338"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.parabolic_fourier_nilpotent",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] (ψ : AddChar K ℂ), ψ ≠ 1 → ∀ {n : ℕ} (t : Fin n → K), ∑ A : Matrix (Fin n) (Fin n) K with A ^ n = 0, ψ (Matrix.diagonal t * A).trace = ↑(Fintype.card K) ^ (n * n - n - NilpotentMatricesPrescribedDiagonalCount.distinctPairs t)",
+      "statement_sha256": "8b24ee48cf1bcf91cde95aedce2788dd45f04df5638759ad7cf1174b8b4769b9",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] (ψ : AddChar K ℂ), ψ ≠ 1 → ∀ {n : ℕ} (t : Fin n → K), ∑ A : Matrix (Fin n) (Fin n) K with A ^ n = 0, (ψ : K → ℂ) (Matrix.diagonal t * A).trace = (↑(Fintype.card K) : ℂ) ^ (n * n - n - NilpotentMatricesPrescribedDiagonalCount.distinctPairs t)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → WithBot ℕ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_degree_and_monic",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 3 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).degree = ↑((n - 1) ^ 2) ∧ (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).Monic",
+      "statement_sha256": "960b608a6dddb693d1768c51d7ff9d2e5afdd67219673dbf6007d773b7488876",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 3 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).degree = (↑((n - 1) ^ 2) : WithBot ℕ) ∧ (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).Monic"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_eval_one",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → Polynomial.eval 1 (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d) = if d = 0 then 1 else 0",
+      "statement_sha256": "751363c4fb87a24c22d3e977a579a38f77184111f7ca3f61e2f527babd53548a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_lowest_coeff",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (∀ k < (n - 1).choose 2, (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff k = 0) ∧ (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff ((n - 1).choose 2) = (-1) ^ (n - 1) * ↑(n - 1).factorial",
+      "statement_sha256": "772f2a8f44f7177249cb8411592f986274cc558c9a795795d9105d86f405c14a",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (∀ k < (n - 1).choose 2, ((NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff : ℕ → ℤ) k = 0) ∧ ((NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff : ℕ → ℤ) ((n - 1).choose 2) = (-1) ^ (n - 1) * (↑(n - 1).factorial : ℤ)"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_natDegree_leadingCoeff",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).natDegree = (n - 1) ^ 2 ∧ (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).leadingCoeff = if n = 2 ∧ d = 0 then 2 else 1",
+      "statement_sha256": "399d042b17222d520455d429502d3cd0f603b745ef4ce5e90aae195c78cdf5fa"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_next_coeff",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 5 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff ((n - 1) ^ 2 - (n - 1)) = -↑n",
+      "statement_sha256": "15a4446c8e08411cecfdcb697771ada294c2f2a0ecf443905db44bf985b15c56",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 5 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → ((NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff : ℕ → ℤ) ((n - 1) ^ 2 - (n - 1)) = -(↑n : ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_order_at_one",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → ∃ (R : Polynomial ℤ), NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d = (Polynomial.X - 1) ^ (n - NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts d) * R ∧ Polynomial.eval 1 R = ∑ σ : Finpartition Finset.univ with NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ ∧ σ.parts.card = NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts d, ∏ C ∈ σ.parts, ↑C.card ^ (C.card - 2) ∧ 0 < Polynomial.eval 1 R",
+      "statement_sha256": "83823e456433ebb1e507d8743013e70aebd047d0cfc70b896ecf793eb3056425",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → ∃ (R : Polynomial ℤ), NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d = (Polynomial.X - 1) ^ (n - NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts d) * R ∧ Polynomial.eval 1 R = ∑ σ : Finpartition Finset.univ with NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ ∧ σ.parts.card = NilpotentMatricesPrescribedDiagonalCount.maxZeroSumParts d, ∏ C ∈ σ.parts, (↑C.card : ℤ) ^ (C.card - 2) ∧ 0 < Polynomial.eval 1 R"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly_spectral_gap",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 4 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (∀ (j : ℕ), 1 ≤ j → j ≤ n - 3 → (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff ((n - 1) ^ 2 - j) = 0) ∧ (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff ((n - 1) ^ 2 - (n - 2)) = ↑{i : Fin n | d i = 0}.card",
+      "statement_sha256": "5ced106297fdbc0c5bd2adfd6d9696d5f5f2135d04be9df2b2a1aa50ee880266",
+      "statement_typed": "∀ {K : Type u_1} [inst : Field K] {n : ℕ}, 4 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (∀ (j : ℕ), 1 ≤ j → j ≤ n - 3 → ((NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff : ℕ → ℤ) ((n - 1) ^ 2 - j) = 0) ∧ ((NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d).coeff : ℕ → ℤ) ((n - 1) ^ 2 - (n - 2)) = (↑{i : Fin n | d i = 0}.card : ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_extension_poly",
+      "statement": "∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Fintype L] (ι : K →+* L) {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount L fun (i : Fin n) => ι (d i)) = Polynomial.eval (↑(Fintype.card L)) (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d)",
+      "statement_sha256": "f4b12e0ec512a94007ae6c9c6a3295bc8a5187534b31634aa8248f65f8312d35",
+      "statement_typed": "∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [inst_2 : Fintype L] (ι : K →+* L) {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount L fun (i : Fin n) => (ι : K → L) (d i)) : ℤ) = Polynomial.eval (↑(Fintype.card L) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_ge_generic",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → ↑(Fintype.card K) ^ (n - 1).choose 2 * (↑(Fintype.card K) - 1) ^ (n - 1) * Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n) ≤ ↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) ∧ (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) = ↑(Fintype.card K) ^ (n - 1).choose 2 * (↑(Fintype.card K) - 1) ^ (n - 1) * Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n) ↔ NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d)",
+      "statement_sha256": "b7c429420b6635e3a2dd542271404a8ef5f1aafc21cb402a364fc0a0d8d44161",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ∑ i : Fin n, d i = 0 → (↑(Fintype.card K) : ℤ) ^ (n - 1).choose 2 * ((↑(Fintype.card K) : ℤ) - 1) ^ (n - 1) * Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n) ≤ (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) : ℤ) ∧ ((↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) : ℤ) = (↑(Fintype.card K) : ℤ) ^ (n - 1).choose 2 * ((↑(Fintype.card K) : ℤ) - 1) ^ (n - 1) * Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly n) ↔ NilpotentMatricesPrescribedDiagonalCount.IsGenericDiag d)"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_le_zeroDiag",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 2 ≤ n → ∀ (d : Fin n → K), NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d ≤ NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount K n ∧ (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d = NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount K n ↔ d = 0)",
+      "statement_sha256": "3d25a7038cfd7a2f2d08f1593ba17e0e29edef440bce2d66159007bb69f927bd"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ",
+        "Nat.cast : ℕ → ℚ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_literal_formula",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) = ↑(Fintype.card K) ^ ((↑n ^ 2 - 3 * ↑n) / 2) * ∑ σ : Finpartition Finset.univ with NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ, ∏ C ∈ σ.parts, ↑(Fintype.card K) * ↑(Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.connGraphPoly C.card))",
+      "statement_sha256": "ebe89d7ad70487973a5a84b6cbc8b50cabc9c5a407354d6eca54b39630942745",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) : ℚ) = (↑(Fintype.card K) : ℚ) ^ (((↑n : ℤ) ^ 2 - 3 * (↑n : ℤ)) / 2) * ∑ σ : Finpartition Finset.univ with NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ, ∏ C ∈ σ.parts, (↑(Fintype.card K) : ℚ) * (↑(Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.connGraphPoly C.card)) : ℚ)"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_partition_invariance",
+      "statement": "∀ {K₁ : Type u_1} {K₂ : Type u_2} [inst : Field K₁] [inst_1 : Fintype K₁] [inst_2 : Field K₂] [inst_3 : Fintype K₂] {n : ℕ}, 1 ≤ n → ∀ (d₁ : Fin n → K₁) (d₂ : Fin n → K₂), Fintype.card K₁ = Fintype.card K₂ → (∀ (σ : Finpartition Finset.univ), NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d₁ σ ↔ NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d₂ σ) → NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K₁ d₁ = NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K₂ d₂",
+      "statement_sha256": "424a8d52e45446c11c7091a3309c083cd4a1ca42276ed24f233720f7f4c592bd"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_perm_invariance",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ} (d : Fin n → K) (π : Equiv.Perm (Fin n)), NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K (d ∘ ⇑π) = NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d",
+      "statement_sha256": "2c7252ad6d7671cde97653fe434f21b99e1f9ebd0507e32c15f2a1f56821d3d4",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ} (d : Fin n → K) (π : Equiv.Perm (Fin n)), NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K (d ∘ (⇑π : Fin n → Fin n)) = NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_set_partition_formula",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) = Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d)",
+      "statement_sha256": "4c347d4114a7cb98f763d465212930ae60ce41fa0c5d62d3ed5e6b0040a48a44",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) : ℤ) = Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.prescribedDiagPoly d)"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_smul_invariance",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ} (d : Fin n → K) {c : K}, c ≠ 0 → NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K (c • d) = NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d",
+      "statement_sha256": "26af26d1985100c43853224cc8e808eb501aab029dc0508812e3eed0efebad2f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_spanning_subgraph_formula",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), ↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) = NilpotentMatricesPrescribedDiagonalCount.spanningSubgraphCount K d",
+      "statement_sha256": "d985a24d057d6f52550866fc3e1f2935bfd3c7eb9f82372c638e2156d8f9a8df",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d : Fin n → K), (↑(NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d) : ℤ) = NilpotentMatricesPrescribedDiagonalCount.spanningSubgraphCount K d"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_strict_mono",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ∀ (d d' : Fin n → K), (∀ (σ : Finpartition Finset.univ), NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ → NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d' σ) → (∃ (σ : Finpartition Finset.univ), NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d' σ ∧ ¬NilpotentMatricesPrescribedDiagonalCount.IsZeroSumPartition d σ) → NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d < NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d'",
+      "statement_sha256": "637490096fa545ba3b2723d7561cddbf256f619186728d8cc4be7b672bf5d299"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_subset_invariance",
+      "statement": "∀ {K₁ : Type u_1} {K₂ : Type u_2} [inst : Field K₁] [inst_1 : Fintype K₁] [inst_2 : Field K₂] [inst_3 : Fintype K₂] {n : ℕ}, 1 ≤ n → ∀ (d₁ : Fin n → K₁) (d₂ : Fin n → K₂), Fintype.card K₁ = Fintype.card K₂ → (∀ (S : Finset (Fin n)), ∑ i ∈ S, d₁ i = 0 ↔ ∑ i ∈ S, d₂ i = 0) → NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K₁ d₁ = NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K₂ d₂",
+      "statement_sha256": "e6fa39a3a3b16974284aa2bf5d398e0a7bec496e0cf7ee4a68960a6a1bf7bb5c"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_sum_total",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] (n : ℕ), ∑ d : Fin n → K, NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d = Fintype.card K ^ (n * n - n)",
+      "statement_sha256": "b44adc7362e0830923149a9091a9120071b4210351d170c04c78aa3f64db0233"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.prescribed_diag_zero_of_trace_ne_zero",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ} (d : Fin n → K), ∑ i : Fin n, d i ≠ 0 → NilpotentMatricesPrescribedDiagonalCount.prescribedDiagNilpotentCount K d = 0",
+      "statement_sha256": "7baf344d54661cd261931fa063ed64cd0d46a8028a79ba6d8174829747f01118"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.torusConj_preserves",
+      "statement": "∀ {K : Type u_1} [inst : Field K] {n : ℕ} {A B : Matrix (Fin n) (Fin n) K}, NilpotentMatricesPrescribedDiagonalCount.TorusConj A B → (B ^ n = 0 ↔ A ^ n = 0) ∧ B.diag = A.diag",
+      "statement_sha256": "11ff58be76c62e7be08e5ff865137c1469122515c2d521bdfb7700bff316744b"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly_values",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly 1 = 1 ∧ NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly 2 = 1 ∧ NilpotentMatricesPrescribedDiagonalCount.treeInversionPoly 3 = Polynomial.X + 2",
+      "statement_sha256": "69ebd981e8ef132d7d43cf8dfcfd28c90821079d47a9dd0e05531cb34a95a012"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.two_by_two_nonzero_diag",
+      "statement": "∀ (F : Type u_1) [inst : Field F] (a : F), a ≠ 0 → NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal ![a, -a] = Ideal.span {MvPolynomial.X ⟨(0, 1), ⋯⟩ * MvPolynomial.X ⟨(1, 0), ⋯⟩ + MvPolynomial.C (a ^ 2)} ∧ Nonempty (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a] ≃ₐ[F] LaurentPolynomial F) ∧ Algebra.smoothLocus F (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a]) = Set.univ ∧ ringKrullDim (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a]) = 1 ∧ ∀ (L : Type u_2) [inst_1 : Field L] [inst_2 : Algebra F L], IsDomain (TensorProduct F L (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a]))",
+      "statement_sha256": "51b10907c67d58140e1c1002b9789c440bfa15b1d85f32b845ee05ee71bf4572",
+      "statement_typed": "∀ (F : Type u_1) [inst : Field F] (a : F), a ≠ 0 → NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal ![a, -a] = Ideal.span {MvPolynomial.X ⟨(0, 1), ⋯⟩ * MvPolynomial.X ⟨(1, 0), ⋯⟩ + (MvPolynomial.C : F → MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag (Nat.succ 0).succ) F) (a ^ 2)} ∧ Nonempty (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a] ≃ₐ[F] LaurentPolynomial F) ∧ Algebra.smoothLocus F (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a]) = Set.univ ∧ ringKrullDim (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a]) = 1 ∧ ∀ (L : Type u_2) [inst_1 : Field L] [inst_2 : Algebra F L], IsDomain (TensorProduct F L (NilpotentMatricesPrescribedDiagonalCount.NilpotentCoordRing ![a, -a]))"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.two_by_two_zero_diag_two_lines",
+      "statement": "∀ (F : Type u_1) [inst : Field F],\n  have b := MvPolynomial.X ⟨(0, 1), ⋯⟩;\n  have c := MvPolynomial.X ⟨(1, 0), ⋯⟩;\n  (NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal fun (x : Fin 2) => 0) = Ideal.span {b * c} ∧ (NilpotentMatricesPrescribedDiagonalCount.nilpotentIdeal fun (x : Fin 2) => 0).minimalPrimes = {Ideal.span {b}, Ideal.span {c}} ∧ Ideal.span {b} ≠ Ideal.span {c} ∧ ringKrullDim (MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag 2) F ⧸ Ideal.span {b}) = 1 ∧ ringKrullDim (MvPolynomial (NilpotentMatricesPrescribedDiagonalCount.OffDiag 2) F ⧸ Ideal.span {c}) = 1",
+      "statement_sha256": "40a8bbb7cdd762a68f58bb84fa8ef9444c6e34298de4a335430a34c3a6d7029d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount_eq_eval",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ↑(NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount K n) = Polynomial.eval (↑(Fintype.card K)) (NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly n)",
+      "statement_sha256": "6d04f4092dc4063a469b4d71a865e914f1a480e774c2061b82cb381df4e78656",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → (↑(NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount K n) : ℤ) = Polynomial.eval (↑(Fintype.card K) : ℤ) (NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly n)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → WithBot ℕ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_degree_and_monic",
+      "statement": "∀ {n : ℕ}, 3 ≤ n → (NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly n).degree = ↑((n - 1) ^ 2) ∧ (NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly n).Monic",
+      "statement_sha256": "b7147583c3e7dd090511f002c76d6939f3a8f2d91914676f736b1845fa3f1bc7",
+      "statement_typed": "∀ {n : ℕ}, 3 ≤ n → (NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly n).degree = (↑((n - 1) ^ 2) : WithBot ℕ) ∧ (NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly n).Monic"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_four",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly 4 = Polynomial.X ^ 9 + 4 * Polynomial.X ^ 7 + 6 * Polynomial.X ^ 6 - 27 * Polynomial.X ^ 5 + 23 * Polynomial.X ^ 4 - 6 * Polynomial.X ^ 3",
+      "statement_sha256": "ed4231726a506bf9d0390e819894178166250fd326592e883df5b72284661e82"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_one",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly 1 = 1",
+      "statement_sha256": "1b4265f7c6dafa75d741d1c1197f9ed2d2f648a974ae1779c80abd15ea9993df"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_three",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly 3 = Polynomial.X ^ 4 + 4 * Polynomial.X ^ 3 - 6 * Polynomial.X ^ 2 + 2 * Polynomial.X",
+      "statement_sha256": "7993d6291669fc0a2db5bb1dc47761f97f63cd7c8e5c358cdabdde866203cfbd"
+    },
+    {
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly_two",
+      "statement": "NilpotentMatricesPrescribedDiagonalCount.zeroDiagPoly 2 = 2 * Polynomial.X - 1",
+      "statement_sha256": "bb4ea33eacf5182632af8330b4de0a0574a7aac5240f00632bd9551c07b1b5b7"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "NilpotentMatricesPrescribedDiagonalCount.zeroDiag_potts_formula",
+      "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → ↑(Fintype.card K) ^ n * ↑(NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount K n) = ↑(Fintype.card K) ^ n.choose 2 * ∑ f : Fin n → K, ↑(Fintype.card K) ^ ∑ c : K, {i : Fin n | f i = c}.card.choose 2",
+      "statement_sha256": "ae19e6ac2ebab586ca90b56e5ce81aa58cfb11a2dbb9f5e10a3bd2633e90e67d",
+      "statement_typed": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] {n : ℕ}, 1 ≤ n → (↑(Fintype.card K) : ℤ) ^ n * (↑(NilpotentMatricesPrescribedDiagonalCount.zeroDiagNilpotentCount K n) : ℤ) = (↑(Fintype.card K) : ℤ) ^ n.choose 2 * ∑ f : Fin n → K, (↑(Fintype.card K) : ℤ) ^ ∑ c : K, {i : Fin n | f i = c}.card.choose 2"
+    }
+  ]
+}
