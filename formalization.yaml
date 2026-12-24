@@ -72,6 +72,15 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "The multiplicative analogue of the generic case. It does not count matrices with a prescribed diagonal."
+  - title: "Geometry of the Moment Map for Representations of Quivers"
+    authors:
+      - "William Crawley-Boevey"
+    id: "https://doi.org/10.1023/A:1017558904030"
+    type: paper
+    location: "Theorem 1.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 1.2 gives irreducibility for the doubled-quiver moment fibre under strict root inequalities. With Setiabrata’s Lemma B.2 it yields geometric irreducibility for n at least three and trace zero by a flag lift. The direct proof uses no quiver theorem."
   - title: "Hikita surjectivity for N///T"
     authors:
       - "Linus Setiabrata"

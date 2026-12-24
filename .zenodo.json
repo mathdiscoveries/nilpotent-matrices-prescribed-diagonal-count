@@ -128,6 +128,11 @@
       "identifier": "arXiv:2606.27497",
       "relation": "references",
       "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1023/A:1017558904030",
+      "relation": "references",
+      "scheme": "doi"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."
