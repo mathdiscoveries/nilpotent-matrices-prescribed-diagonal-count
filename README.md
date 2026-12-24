@@ -16,7 +16,7 @@ The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. T
 
 ## Theorems
 
-All names are in the namespace `NilpotentMatricesPrescribedDiagonalCount`.
+All names are in the namespace `NilpotentMatricesPrescribedDiagonalCount`. A generic diagonal has sum zero and no nonempty proper zero-sum subset. The lower bound need not be attained. For example, every triple of sum zero over the field with two elements contains a zero.
 
 1. `fine_herstein_count`: There are q^(m^2-m) nilpotent m by m matrices over a field with q elements.
 2. `parabolic_fourier_nilpotent`: For any nontrivial additive character, the Fourier transform of the nilpotent cone at a diagonal matrix D is q^(n^2-n-e(D)), where e(D) counts the pairs i < j whose diagonal entries in D differ.
@@ -72,7 +72,7 @@ All names are in the namespace `NilpotentMatricesPrescribedDiagonalCount`.
 
 - `Challenge.lean` states the 49 theorems and imports only Mathlib.
 - `Solution.lean` imports the proofs.
-- `comparator.json` lists the 49 theorems and the permitted axioms.
+- `comparator.json` lists 49 theorems in `theorem_names` and no definitions in `definition_names`. The 22 local definition checks are separate from the submitted comparison.
 - `NilpotentMatricesPrescribedDiagonalCount/Verify.lean` prints the axioms of the 49 theorems and of the supporting theorems.
 - `NilpotentMatricesPrescribedDiagonalCount/Sanity.lean` tests each definition of `Challenge.lean` and gives a witness for the hypotheses of each theorem.
 - `NilpotentMatricesPrescribedDiagonalCount/DefinitionTests.lean` tests 9 of the definitions that only the proofs use.
@@ -81,15 +81,14 @@ The package uses Lean `v4.35.0` and Mathlib `v4.35.0`.
 
 ## Earlier work
 
-The count of all nilpotent matrices is the Fine–Herstein theorem. Hausel, Wong and Wyss ([arXiv:1807.04057](https://arxiv.org/abs/1807.04057)) and Letellier ([arXiv:1408.1433](https://arxiv.org/abs/1408.1433)) give the Fourier transform of the nilpotent cone. Scott and Sokal ([arXiv:0803.1477](https://arxiv.org/abs/0803.1477)) record the tree-inversion identity, which goes back to Mallows and Riordan ([doi:10.1090/S0002-9904-1968-11888-9](https://doi.org/10.1090/S0002-9904-1968-11888-9)) and Kreweras ([doi:10.1007/BF02107572](https://doi.org/10.1007/BF02107572)). Letellier and Rodriguez-Villegas ([arXiv:2611.31602](https://arxiv.org/abs/2611.31602)) treat the multiplicative analogue of the generic case. The Lean proofs do not assume any of these results.
+The count of all nilpotent matrices is the Fine–Herstein theorem. Hausel, Wong and Wyss ([arXiv:1807.04057](https://arxiv.org/abs/1807.04057)) and Letellier ([arXiv:1408.1433](https://arxiv.org/abs/1408.1433)) give the Fourier transform of the nilpotent cone. Scott and Sokal ([arXiv:0803.1477](https://arxiv.org/abs/0803.1477)) record the tree-inversion identity, with historical attribution there. Letellier and Rodriguez-Villegas ([arXiv:2611.31602](https://arxiv.org/abs/2611.31602)) treat the multiplicative analogue of the generic case. The Lean proofs do not assume any of these results.
 
 ## Prior Work and Antecedents
 
 - **Tamás Hausel, Michael Lennox Wong, and Dimitri Wyss**, *"Arithmetic and metric aspects of open de Rham spaces"* (`https://arxiv.org/abs/1807.04057`) — Records the Fourier transform of the nilpotent cone.
 - **Emmanuel Letellier**, *"DT-invariants of quivers and the Steinberg character of GL_n"* (`https://arxiv.org/abs/1408.1433`) — Source of the nilpotent cone transform. The diagonal case is proved directly here.
 - **Alexander D. Scott and Alan D. Sokal**, *"Some variants of the exponential formula, with application to the multivariate Tutte polynomial (alias Potts model)"* (`https://arxiv.org/abs/0803.1477`) — Records the identity between connected graphs and tree inversions, which is proved directly here.
-- **C. L. Mallows and John Riordan**, *"The inversion enumerator for labeled trees"* (`https://doi.org/10.1090/S0002-9904-1968-11888-9`) — Credited by Scott and Sokal for the tree-inversion identity. The paper itself was not read [to check].
-- **Germain Kreweras**, *"Une famille de polynômes ayant plusieurs propriétés énumeratives"* (`https://doi.org/10.1007/BF02107572`) — Credited by Scott and Sokal for the tree-inversion identity. The paper itself was not read [to check].
+- **Samrith Ram**, *Enumerating matrices with prescribed entries in an adjoint orbit* (https://arxiv.org/abs/2606.27497) treats prescribed columns inside a class.
 - **Emmanuel Letellier and Fernando Rodriguez-Villegas**, *"Tensor powers of the Steinberg character of GL_n(F_q), zonotopal algebras, and quiver varieties"* (`https://arxiv.org/abs/2611.31602`) — The multiplicative analogue of the generic case. It does not count matrices with a prescribed diagonal.
 - **Linus Setiabrata**, *"Hikita surjectivity for N///T"* (`https://arxiv.org/abs/2410.16217`) — Studies the torus reduction of the zero-diagonal nilpotent matrices over the complex numbers.
 - **Tom Leinster**, *"The probability that an operator is nilpotent"* (`https://arxiv.org/abs/1912.12562`) — An elementary proof of the Fine–Herstein count, which is proved directly here.

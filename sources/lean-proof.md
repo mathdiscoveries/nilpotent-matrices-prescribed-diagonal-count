@@ -2,7 +2,7 @@
 
 ## Statements and the counting formula
 
-Most proofs follow `proof.md`. These points differ or need a remark.
+Most proofs follow `proof.md`. The count is zero if the diagonal sum is nonzero. The coefficient and order assertions about $P_d$ and the geometric assertions about the nilpotent fibre below assume $n\ge 1$ and $\sum_i d_i=0$ throughout. The integral and smooth locus assertions in A2 require $n\ge 3$, with size two treated separately. A generic diagonal has sum zero and no nonempty proper subset of sum zero.
 
 - **Fine–Herstein count.** As in `proof.md`, the theorem is proved, not cited (`FineHerstein.lean`).
 - **Tree-inversion identity.** `proof.md` uses a bijection by depth-first search. `GraphTreeInversion.lean` instead proves a recurrence for $c_m$ and one for $J_m$, both for $m \ge 2$, and compares them by induction.
@@ -82,6 +82,6 @@ The table follows `proof.md` from start to end. "Proved" means that the named th
 | 3.7 | For generic $d$ and nilpotent $A$ with diagonal $d$ the stabilizer is the group of scalars | proved | `generic_diag_torus_free` does not use the support graph. If $t$ fixes $A$ and is not scalar, the projection onto one level set of $t$ commutes with $A$. Its product with $A$ is nilpotent and has trace zero. This trace is the sum of $d$ over a proper nonempty subset, against genericity |
 | 3.7 | Number of orbits | proved | `generic_diag_torus_orbit_count`, by Burnside's lemma |
 | 3.8, part 1 | Invariance under equal zero-sum subsets, permutations and nonzero scaling | proved | `prescribed_diag_subset_invariance`, `prescribed_diag_partition_invariance`, `prescribed_diag_perm_invariance`, `prescribed_diag_smul_invariance`. The last two map matrices to matrices |
-| 3.8, part 2 | Positive terms, strict monotonicity and both extreme cases | proved | `connGraphPoly_eval_pos`, `partTerm_pos`, `prescribed_diag_strict_mono`, `prescribed_diag_ge_generic`, `prescribed_diag_le_zeroDiag` |
+| 3.8, part 2 | Positive terms, strict increase under proper inclusion of zero-sum partition families, the lower bound for trace zero with equality exactly for generic diagonals, and the unique maximum at zero for size at least two | proved | `connGraphPoly_eval_pos`, `partTerm_pos`, `prescribed_diag_strict_mono`, `prescribed_diag_ge_generic`, `prescribed_diag_le_zeroDiag` |
 | 3.8, part 3 | Total sum over all diagonals | proved | `prescribed_diag_sum_total` sorts the nilpotent matrices by their diagonal and applies `fine_herstein_count` |
 | 3.8, part 3 | Second derivation of the total sum, in parentheses | replaced | The row above. Its count of the $q^{n-r}$ diagonals with sum zero on each of the $r$ components of a fixed graph is `card_diagonals_zero_on_components` |

@@ -60,16 +60,6 @@
       "scheme": "arxiv"
     },
     {
-      "identifier": "10.1090/S0002-9904-1968-11888-9",
-      "relation": "references",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.1007/BF02107572",
-      "relation": "references",
-      "scheme": "doi"
-    },
-    {
       "identifier": "arXiv:0808.2998",
       "relation": "references",
       "scheme": "arxiv"
@@ -131,6 +121,11 @@
     },
     {
       "identifier": "arXiv:math/0606056",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2606.27497",
       "relation": "references",
       "scheme": "arxiv"
     }
