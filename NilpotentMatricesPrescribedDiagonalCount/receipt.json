@@ -3031,7 +3031,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "NilpotentMatricesPrescribedDiagonalCount/Sanity.lean",
   "source_files": 31,
-  "sources_sha256": "db26b70120e2a940486d8c4eac407278b13cd46fc5a71357d9ce69c410b2919f",
+  "sources_sha256": "f79d96f0e48c55c755cd7e71be278ce128951e5dcf96623ae6dd8abbe52ff598",
   "per_file_sha256": {
     "NilpotentMatricesPrescribedDiagonalCount.lean": "fb71a2bd6be9414c11ad37aada265b69c19159e297ac381553711509f5b1b05b",
     "NilpotentMatricesPrescribedDiagonalCount/BaseChange.lean": "3d27c2fede3056a968c2e40a309e7ffb8a0b83e59a7212f0327c9fa3bf07446c",
@@ -3051,7 +3051,7 @@
     "NilpotentMatricesPrescribedDiagonalCount/NilpotentCommutant.lean": "5b85af37ffa6a834eb3eb5f0611811b4962ec9b80c2404a4b8390d55da318d50",
     "NilpotentMatricesPrescribedDiagonalCount/OrderAtOne.lean": "5ff79bc5f3c0227de50ecbaef48fbf44d84db3fb5ab4e5f665684e6b482c75c7",
     "NilpotentMatricesPrescribedDiagonalCount/ParabolicFourier.lean": "3f93a89de472c434e84e22238cb424ef7de1c5698ab9cc9998132b6f2ed49c53",
-    "NilpotentMatricesPrescribedDiagonalCount/PolyInvariants.lean": "3c2bad1516cb92ffd9db2606eae00ced051d9205952de6f3beee73f2cfbbf358",
+    "NilpotentMatricesPrescribedDiagonalCount/PolyInvariants.lean": "d50b7343308c92af9e6899142e26760bb5cc3f2439ee1eec1a559708ac42d86b",
     "NilpotentMatricesPrescribedDiagonalCount/RowExpansion.lean": "4c5d974bd1c1b4daa0b789623dae15806460dce6596d0663c50b6e634b15a9fd",
     "NilpotentMatricesPrescribedDiagonalCount/Sanity.lean": "713600658ae8f8993532971edd3b24d3bd5b8a82bf0244873f5cd4a63189a3d7",
     "NilpotentMatricesPrescribedDiagonalCount/SmoothLocus.lean": "267adec49b30885683c72e2e34c3baf9fbb9a68997489645fad984e4fe9d7825",
@@ -3084,7 +3084,7 @@
     "NilpotentMatricesPrescribedDiagonalCount/NilpotentCommutant.lean": "5b85af37ffa6a834eb3eb5f0611811b4962ec9b80c2404a4b8390d55da318d50",
     "NilpotentMatricesPrescribedDiagonalCount/OrderAtOne.lean": "5ff79bc5f3c0227de50ecbaef48fbf44d84db3fb5ab4e5f665684e6b482c75c7",
     "NilpotentMatricesPrescribedDiagonalCount/ParabolicFourier.lean": "3f93a89de472c434e84e22238cb424ef7de1c5698ab9cc9998132b6f2ed49c53",
-    "NilpotentMatricesPrescribedDiagonalCount/PolyInvariants.lean": "3c2bad1516cb92ffd9db2606eae00ced051d9205952de6f3beee73f2cfbbf358",
+    "NilpotentMatricesPrescribedDiagonalCount/PolyInvariants.lean": "d50b7343308c92af9e6899142e26760bb5cc3f2439ee1eec1a559708ac42d86b",
     "NilpotentMatricesPrescribedDiagonalCount/RowExpansion.lean": "4c5d974bd1c1b4daa0b789623dae15806460dce6596d0663c50b6e634b15a9fd",
     "NilpotentMatricesPrescribedDiagonalCount/SmoothLocus.lean": "267adec49b30885683c72e2e34c3baf9fbb9a68997489645fad984e4fe9d7825",
     "NilpotentMatricesPrescribedDiagonalCount/TangentAtPoint.lean": "7145c9db4ec37ae94f75f6982405da0907e7776bd5aa3fdb9fa0752a9fb26d58",
@@ -4256,8 +4256,8 @@
       "unclosed_string": false
     },
     "NilpotentMatricesPrescribedDiagonalCount/PolyInvariants.lean": {
-      "code_sha256": "fa95332be1d4df92d3f2a281af035fe5bc223b32cff8347a37be4e5458ebe38a",
-      "code_lines": 1320,
+      "code_sha256": "865abcff3c0c7f7d8c5197f6b2d88b5171850c961e25fa808ffad29bfff2f3ae",
+      "code_lines": 1336,
       "doc_slots": [
         [
           7,
@@ -4385,7 +4385,17 @@
           "decl_doc"
         ],
         [
-          1297,
+          1255,
+          false,
+          "decl_doc"
+        ],
+        [
+          1292,
+          false,
+          "decl_doc"
+        ],
+        [
+          1313,
           false,
           "decl_doc"
         ]

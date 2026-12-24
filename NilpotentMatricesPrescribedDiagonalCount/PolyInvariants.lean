@@ -1360,9 +1360,13 @@ theorem zeroDiagAux_recurrence {n : ℕ} (hn : 1 ≤ n) :
   · intro σ _
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hmem0 σ⟩
 
-lemma connGraphPoly_four :
-    connGraphPoly 4 = X ^ 6 - 4 * X ^ 3 - 3 * X ^ 2 + 12 * X - 6 := by
-  have h := connGraphPoly_recurrence (m := 4) (by decide)
+/-- The algebra of `connGraphPoly_four`, stated without `connGraphPoly`. When `simp` rewrites
+the recurrence for `connGraphPoly` itself, the kernel is very slow to check the proof. -/
+private lemma four_of_connGraph_recurrence {R : Type*} [CommRing R] (x : R) (c : ℕ → R)
+    (h : x ^ Nat.choose 4 2 = ∑ k ∈ Finset.Icc 1 4,
+      (Nat.choose (4 - 1) (k - 1) : R) * c k * x ^ Nat.choose (4 - k) 2)
+    (h1 : c 1 = 1) (h2 : c 2 = x - 1) (h3 : c 3 = (x - 1) ^ 2 * (x + 2)) :
+    c 4 = x ^ 6 - 4 * x ^ 3 - 3 * x ^ 2 + 12 * x - 6 := by
   have hIcc : Finset.Icc 1 4 = {1, 2, 3, 4} := by decide
   rw [hIcc, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
     Finset.sum_pair (by decide)] at h
@@ -1370,8 +1374,13 @@ lemma connGraphPoly_four :
   have h32 : Nat.choose 3 2 = 3 := by decide
   have h31 : Nat.choose 3 1 = 3 := by decide
   have h22 : Nat.choose 2 2 = 1 := by decide
-  simp [connGraphPoly_one, connGraphPoly_two, connGraphPoly_three, h42, h32, h31, h22] at h
+  simp [h1, h2, h3, h42, h32, h31, h22] at h
   linear_combination -h
+
+lemma connGraphPoly_four :
+    connGraphPoly 4 = X ^ 6 - 4 * X ^ 3 - 3 * X ^ 2 + 12 * X - 6 :=
+  four_of_connGraph_recurrence X connGraphPoly (connGraphPoly_recurrence (by decide))
+    connGraphPoly_one connGraphPoly_two connGraphPoly_three
 
 lemma zeroDiagAux_one : zeroDiagAux 1 = X := by
   have h := zeroDiagAux_recurrence (n := 1) le_rfl
@@ -1395,17 +1404,30 @@ lemma zeroDiagAux_three :
     zeroDiagAux_zero, zeroDiagAux_one, zeroDiagAux_two, h21] at h
   linear_combination h
 
-lemma zeroDiagAux_four :
-    zeroDiagAux 4 = X ^ 7 + 4 * X ^ 5 + 6 * X ^ 4 - 27 * X ^ 3 + 23 * X ^ 2 - 6 * X := by
-  have h := zeroDiagAux_recurrence (n := 4) (by decide)
+/-- The algebra of `zeroDiagAux_four`, stated without `connGraphPoly` and `zeroDiagAux`, for the
+same reason as `four_of_connGraph_recurrence`. -/
+private lemma four_of_zeroDiag_recurrence {R : Type*} [CommRing R] (x : R) (c z : ℕ → R)
+    (h : z 4 = ∑ k ∈ Finset.Icc 1 4,
+      (Nat.choose (4 - 1) (k - 1) : R) * x * c k * z (4 - k))
+    (h1 : c 1 = 1) (h2 : c 2 = x - 1) (h3 : c 3 = (x - 1) ^ 2 * (x + 2))
+    (h4 : c 4 = x ^ 6 - 4 * x ^ 3 - 3 * x ^ 2 + 12 * x - 6)
+    (z0 : z 0 = 1) (z1 : z 1 = x) (z2 : z 2 = 2 * x ^ 2 - x)
+    (z3 : z 3 = x ^ 4 + 4 * x ^ 3 - 6 * x ^ 2 + 2 * x) :
+    z 4 = x ^ 7 + 4 * x ^ 5 + 6 * x ^ 4 - 27 * x ^ 3 + 23 * x ^ 2 - 6 * x := by
   have hIcc : Finset.Icc 1 4 = {1, 2, 3, 4} := by decide
   rw [hIcc, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
     Finset.sum_pair (by decide)] at h
   have h31 : Nat.choose 3 1 = 3 := by decide
   have h32 : Nat.choose 3 2 = 3 := by decide
-  simp [connGraphPoly_one, connGraphPoly_two, connGraphPoly_three, connGraphPoly_four,
-    zeroDiagAux_zero, zeroDiagAux_one, zeroDiagAux_two, zeroDiagAux_three, h31, h32] at h
+  simp [h1, h2, h3, h4,
+    z0, z1, z2, z3, h31, h32] at h
   linear_combination h
+
+lemma zeroDiagAux_four :
+    zeroDiagAux 4 = X ^ 7 + 4 * X ^ 5 + 6 * X ^ 4 - 27 * X ^ 3 + 23 * X ^ 2 - 6 * X :=
+  four_of_zeroDiag_recurrence X connGraphPoly zeroDiagAux (zeroDiagAux_recurrence (by decide))
+    connGraphPoly_one connGraphPoly_two connGraphPoly_three connGraphPoly_four
+    zeroDiagAux_zero zeroDiagAux_one zeroDiagAux_two zeroDiagAux_three
 
 /-- **(A1b) Explicit `Z_1`, `Z_2`, `Z_3`, `Z_4`.** -/
 theorem zeroDiagPoly_one : zeroDiagPoly 1 = 1 := by

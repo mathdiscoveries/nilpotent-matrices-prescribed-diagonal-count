@@ -12,18 +12,18 @@
     },
     {
       "path": "NilpotentMatricesPrescribedDiagonalCount/fidelity.json",
-      "source_sha256": "c8df89949cd9cdf6f7aad5aa65d13c6253656a8ba93fdd1dc2dc7a1c2ebf3fc9",
-      "source_lines": 972,
-      "reader_sha256": "2b57a2b02403ddbed6694862896a2ba62791799463816b9e3da06874aed6d10c",
+      "source_sha256": "f7d171f4e381a822459146c6a33142f347d3fca890d61f926abe50ed860b3813",
+      "source_lines": 1055,
+      "reader_sha256": "6d200217ce11ef8401fd6605c1b8e00a9e25e65dc1e85dbe399334e3cd8a2a1d",
       "reader_lines": 804,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "NilpotentMatricesPrescribedDiagonalCount/receipt.json",
-      "source_sha256": "83b4ada5f67a35a5b6f44f87c5ff1a3241d74d355afbe7bbfc0b97108ae2b670",
-      "source_lines": 5796,
-      "reader_sha256": "2db5eb5a5d87922e145218c9f15a0d28757007e35d9586bcfe5116b858378ae7",
-      "reader_lines": 5292,
+      "source_sha256": "1d3fd1de84c7db621df714283fac5b7ca6f4e94173cc82ad2d625f905b342dd4",
+      "source_lines": 5806,
+      "reader_sha256": "eb9fb84689dc36e32117def7ea5b691a79b56aa1edfc2258ee0bd66dc9a3fb3b",
+      "reader_lines": 5302,
       "summary": "standalone reader metadata export"
     },
     {
