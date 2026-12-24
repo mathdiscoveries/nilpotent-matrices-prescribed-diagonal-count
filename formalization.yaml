@@ -263,7 +263,7 @@ fidelity:
 review:
   status: unchecked
   reviewers: []
-  notes: "All 49 statements are proved in Lean. The independent Lean audit covers all 49 theorem rows. No registry review is claimed. No human mathematician has yet refereed the proof."
+  notes: "The kernel receipt records 49 of 49 theorem comparisons. The fidelity record maps those 49 theorem rows to 23 source claims. The 22 local definition checks are separate. No definitions are listed for comparison. No registry review is claimed. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "NilpotentMatricesPrescribedDiagonalCount"
