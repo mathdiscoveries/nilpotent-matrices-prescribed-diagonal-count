@@ -25,6 +25,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25628789",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count",
       "relation": "isSupplementTo",
       "scheme": "url"

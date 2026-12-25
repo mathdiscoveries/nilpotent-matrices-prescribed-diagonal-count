@@ -18,12 +18,12 @@ sources:
   - title: "Nilpotent matrices over F_q with a prescribed diagonal: a zero-sum set-partition formula"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count"
+    id: "https://doi.org/10.5281/zenodo.25628789"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count"
+    location: "https://doi.org/10.5281/zenodo.25628789"
     relationship: other
     author_endorsement: participated
-    note: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count."
   - title: "Arithmetic and metric aspects of open de Rham spaces"
     authors:
       - "Tamás Hausel"
