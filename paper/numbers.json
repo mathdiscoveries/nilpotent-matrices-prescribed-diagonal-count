@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "pairs Fourier agreement",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pairs partitions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "triple Fourier agreement",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "triple partitions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "incomparable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "binary obstruction",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "pairs": {
+      "auxiliary": false,
+      "key": "pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "17496",
+      "tex": "17{,}496",
+      "word": "seventeen thousand four hundred ninety-six"
+    },
+    "triple": {
+      "auxiliary": false,
+      "key": "triple",
+      "note": "",
+      "ratio": null,
+      "raw": "18468",
+      "tex": "18{,}468",
+      "word": "eighteen thousand four hundred sixty-eight"
+    }
+  }
+}
