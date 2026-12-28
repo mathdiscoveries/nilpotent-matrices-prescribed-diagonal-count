@@ -106,6 +106,9 @@ The count of all nilpotent matrices is the Fine–Herstein theorem. Hausel, Wong
 - **Alan D. Sokal**, *"The multivariate Tutte polynomial (alias Potts model) for graphs and matroids"* (`https://arxiv.org/abs/math/0503607`) — The subgraph expansion of the Potts partition function.
 - **Tamás Hausel**, *"Betti numbers of holomorphic symplectic quotients via arithmetic Fourier transform"* (`https://arxiv.org/abs/math/0511163`) — Point counts by Fourier transform over finite fields.
 - **Kent E. Morrison**, *"Integer sequences and matrices over finite fields"* (`https://arxiv.org/abs/math/0606056`) — Records the count of all nilpotent matrices, without a condition on the diagonal.
+- Tanguy Vernet, "Positivity for toric Kac polynomials in higher depth" ([doi:10.1016/j.aim.2026.111355](https://doi.org/10.1016/j.aim.2026.111355)).
+- **P. A. Fillmore**, *"On similarity and the diagonal of a matrix"* (`https://doi.org/10.1080/00029890.1969.12000162`) — Fillmore's theorem, as stated on p. 1 of Borobia (arXiv:1704.08037) and of Stasinski (arXiv:2502.11636); the original was not read: a non-scalar matrix over a field is similar to a matrix with any prescribed diagonal of the same trace. Applied to a regular nilpotent Jordan block it gives the existence in exists_regular_nilpotent_prescribed_diag for n at least two, which this package proves by an explicit Hessenberg construction.
+- Stefano Giannini, Masoud Kamgarpour, GyeongHyeon Nam, Bailey Whitbread, "Counting points on generic character varieties" ([doi:10.4310/mrl.260612170802](https://doi.org/10.4310/mrl.260612170802)).
 
 ## License
 
