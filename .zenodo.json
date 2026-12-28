@@ -138,6 +138,21 @@
       "identifier": "10.1023/A:1017558904030",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00029890.1969.12000162",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.aim.2026.111355",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4310/mrl.260612170802",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

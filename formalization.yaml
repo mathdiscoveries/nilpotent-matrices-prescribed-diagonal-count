@@ -19,11 +19,11 @@ sources:
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25628789"
-    type: original-proof
+    type: paper
     location: "https://doi.org/10.5281/zenodo.25628789"
-    relationship: other
+    relationship: formalizes
     author_endorsement: participated
-    note: "Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count."
+    note: "Presents Theorem M1 (zero-sum set-partition formula) and its consequences, Corollaries A1 (zero-diagonal formula and counting polynomial), A2 (geometric irreducibility and integrality), B1 (generic diagonal and torus quotient) and C1 (zero-sum invariance, monotonicity and total sum), sources/target.md section 2, which this package formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count."
   - title: "Arithmetic and metric aspects of open de Rham spaces"
     authors:
       - "Tamás Hausel"
@@ -32,18 +32,27 @@ sources:
     id: "https://arxiv.org/abs/1807.04057"
     type: paper
     location: "Proof of Lemma 5.2.1"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Records the Fourier transform of the nilpotent cone."
+    note: "The proof of Lemma 5.2.1 records the Fourier transform of the nilpotent cone (via Letellier, Theorem 3.6), whose diagonal specialization Lemma L2 uses in M1; L2 re-derives it by block-unitriangular conjugation, proved in Lean as parabolic_fourier_nilpotent."
   - title: "DT-invariants of quivers and the Steinberg character of GL_n"
     authors:
       - "Emmanuel Letellier"
     id: "https://arxiv.org/abs/1408.1433"
     type: paper
     location: "Theorem 3.6"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Source of the nilpotent cone transform. The diagonal case is proved directly here."
+    note: "Theorem 3.6 is the source of the Fourier transform of the nilpotent cone; its diagonal specialization is re-derived by parabolic averaging in Lemma L2 (parabolic_fourier_nilpotent) and used in M1."
+  - title: "On similarity and the diagonal of a matrix"
+    authors:
+      - "P. A. Fillmore"
+    id: "https://doi.org/10.1080/00029890.1969.12000162"
+    type: paper
+    location: "Amer. Math. Monthly 76 (1969), no. 2, 167-169"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Fillmore's theorem, as stated on p. 1 of Borobia (arXiv:1704.08037) and of Stasinski (arXiv:2502.11636); the original was not read: a non-scalar matrix over a field is similar to a matrix with any prescribed diagonal of the same trace. Applied to a regular nilpotent Jordan block it gives the existence in exists_regular_nilpotent_prescribed_diag for n at least two, which this package proves by an explicit Hessenberg construction."
   - title: "Some variants of the exponential formula, with application to the multivariate Tutte polynomial (alias Potts model)"
     authors:
       - "Alexander D. Scott"
@@ -51,9 +60,9 @@ sources:
     id: "https://arxiv.org/abs/0803.1477"
     type: paper
     location: "Section 4, equation (4.16)"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Records the identity between connected graphs and tree inversions, which is proved directly here."
+    note: "Equation (4.16) gives the identity between connected graphs and tree inversions that Lemma L3 reproves by a largest-neighbour DFS bijection (connGraphPoly_eq_treeInversionPoly); its Potts partition-function expansion over set partitions is adapted to the prescribed-diagonal count in M1."
   - title: "Enumerating matrices with prescribed entries in an adjoint orbit"
     authors: ["Samrith Ram"]
     id: "https://arxiv.org/abs/2606.27497"
@@ -69,36 +78,36 @@ sources:
     id: "https://arxiv.org/abs/2611.31602"
     type: paper
     location: "Version 1, pages 21-22"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "The multiplicative analogue of the generic case. It does not count matrices with a prescribed diagonal."
+    note: "The spanning-subgraph expansion on pages 21-22 (multiplicative setting, generic torus characters) is the model for M1, its additive transcription at m = 2 extended to arbitrary diagonals, where disconnected spanning subgraphs with zero-sum components survive. It does not count matrices with a prescribed diagonal."
   - title: "Geometry of the Moment Map for Representations of Quivers"
     authors:
       - "William Crawley-Boevey"
     id: "https://doi.org/10.1023/A:1017558904030"
     type: paper
     location: "Theorem 1.2"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Theorem 1.2 gives irreducibility for the doubled-quiver moment fibre under strict root inequalities. With Setiabrata’s Lemma B.2 it yields geometric irreducibility for n at least three and trace zero by a flag lift. The direct proof uses no quiver theorem."
+    note: "The companion applies Theorem 1.2 with Setiabrata’s Lemma B.2 in an alternative flag-lift argument for the irreducibility part of A2 (n at least three, trace zero). Lean proves integrality by charts and associated primes and uses no quiver theorem."
   - title: "Hikita surjectivity for N///T"
     authors:
       - "Linus Setiabrata"
     id: "https://arxiv.org/abs/2410.16217"
     type: paper
     location: "Version 2"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Studies the torus reduction of the zero-diagonal nilpotent matrices over the complex numbers."
+    note: "Studies the torus reduction of the zero-diagonal nilpotent matrices over the complex numbers. Its Lemma B.2, with Crawley-Boevey’s Theorem 1.2, gives the companion’s alternative flag-lift argument for the irreducibility part of A2 (n at least three, trace zero); Lean uses the chart argument."
   - title: "The probability that an operator is nilpotent"
     authors:
       - "Tom Leinster"
     id: "https://arxiv.org/abs/1912.12562"
     type: paper
     location: "Version 2"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "An elementary proof of the Fine–Herstein count, which is proved directly here."
+    note: "Theorem 5 gives a bijective proof of the Fine–Herstein count (Lemma L1); this package proves the count directly by Fitting decomposition (fine_herstein_count)."
   - title: "Nilpotent orbits in the dual of classical Lie algebras in characteristic 2 and the Springer correspondence"
     authors:
       - "Ting Xue"
@@ -204,10 +213,10 @@ sources:
       - "Alan D. Sokal"
     id: "https://arxiv.org/abs/math/0503607"
     type: paper
-    location: "https://arxiv.org/abs/math/0503607"
-    relationship: background
+    location: "Theorem 2.3, equation (2.10), pp. 4-5"
+    relationship: adapts
     author_endorsement: n/a
-    note: "The subgraph expansion of the Potts partition function."
+    note: "The subgraph expansion of the Potts partition function (Theorem 2.3, equation (2.10)) is the step of the proof of M1 (sources/proof.md, section 3.3) that turns the equal-entry factors into a sum over edges; in Lean prescribed_diag_spanning_subgraph_formula."
   - title: "Betti numbers of holomorphic symplectic quotients via arithmetic Fourier transform"
     authors:
       - "Tamás Hausel"
@@ -235,15 +244,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference surfaced in litsearch."
-  - title: "On similarity and the diagonal of a matrix"
-    authors:
-      - "P. A. Fillmore"
-    id: "https://doi.org/10.1080/00029890.1969.12000162"
-    type: paper
-    location: "Amer. Math. Monthly 76 (1969), no. 2, 167-169"
-    relationship: independently-proves
-    author_endorsement: n/a
-    note: "Fillmore's theorem, as stated on p. 1 of Borobia (arXiv:1704.08037) and of Stasinski (arXiv:2502.11636); the original was not read: a non-scalar matrix over a field is similar to a matrix with any prescribed diagonal of the same trace. Applied to a regular nilpotent Jordan block it gives the existence in exists_regular_nilpotent_prescribed_diag for n at least two, which this package proves by an explicit Hessenberg construction."
   - title: "Counting points on generic character varieties"
     authors:
       - "Stefano Giannini"
@@ -292,7 +292,7 @@ automation:
       models: []
       framework: "Lean 4 and Mathlib"
       tool_setup: "Lean checks the proofs and reports the axioms of the proved statements."
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library; Challenge.lean retains Palomar Comparator sorry placeholders, and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission)."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library; Challenge.lean retains Palomar Comparator sorry placeholders, and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission)."
   spend_usd: "not tracked"
   notes: "Model identities are omitted in blind review copies. The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The Lean 4 kernel checked the proofs in the implementation library, and Verify.lean reports their axioms. Challenge.lean contains specification placeholders for the Palomar Comparator."
 
