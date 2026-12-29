@@ -290,7 +290,9 @@ theorem chartInv_chartRow (d : Fin n → F) (i : Fin n) (j : {j : Fin n // j ≠
   rw [genericMatrix_offDiag_apply d ⟨(i, j), j.2.symm⟩]
   rfl
 
-/-- The two maps are inverse to each other on polynomials. -/
+/-- To prove that `chartInv` and `chartHom` are inverse on the localized rings, we first
+compute `chartInv` after `chartParam` on a polynomial representative. This gives the image
+of its residue class in the localized coordinate ring. -/
 theorem chartInv_chartParam (d : Fin n → F) (i : Fin n) (f : MvPolynomial (OffDiag n) F) :
     chartInv d i (chartParam d i f) =
       algebraMap (NilpotentCoordRing d) (Localization.Away (chartFun d i))

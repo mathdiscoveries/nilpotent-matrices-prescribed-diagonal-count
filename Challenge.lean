@@ -331,8 +331,9 @@ theorem prescribed_diag_sum_total (K : Type*) [Field K] [Fintype K] (n : ℕ) :
     ∑ d : Fin n → K, prescribedDiagNilpotentCount K d = (Fintype.card K) ^ (n * n - n) := by
   sorry
 
-/-- **(A2, algebraic witness) Explicit regular nilpotent matrix with any prescribed trace-zero
-diagonal over any field `K` (in every characteristic), for `n ≥ 1`.** -/
+/-- **(A2, existence)** For `n ≥ 1` over any field `K`, there exists a regular nilpotent matrix
+with any prescribed trace-zero diagonal. The library proof uses the zero matrix as the witness
+for `n = 1` and an upper Hessenberg matrix for `n ≥ 2`. -/
 theorem exists_regular_nilpotent_prescribed_diag {K : Type*} [Field K] {n : ℕ} (hn : 1 ≤ n)
     (d : Fin n → K) (hd : (∑ i : Fin n, d i) = 0) :
     ∃ A : Matrix (Fin n) (Fin n) K,

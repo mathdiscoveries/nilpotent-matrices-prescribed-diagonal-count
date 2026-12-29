@@ -140,19 +140,19 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1080/00029890.1969.12000162",
+      "identifier": "10.1080/00029890.1969.12000162",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1016/j.aim.2026.111355",
+      "identifier": "10.1016/j.aim.2026.111355",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.4310/mrl.260612170802",
+      "identifier": "10.4310/mrl.260612170802",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

@@ -36,7 +36,7 @@ The table follows `proof.md` from start to end. "Proved" means that the named th
 |---|---|---|---|
 | 3.1 | Fitting decomposition, its converse, and the count of nilpotent matrices | proved | `fine_herstein_count`, with `conj_prodMap_pow` |
 | 3.1 | Number of ordered pairs of complementary subspaces, and the ratio of the orders of $GL_m$ and $GL_{m-1}$ | proved | `card_isCompl_mul_card_GL`, `card_GL_succ` |
-| 3.2 | A nontrivial additive character exists, and its sums vanish | proved | `exists_nontrivial_addChar_complex`, `sum_uMat_trace_addChar` |
+| 3.2 | Every finite field $\mathbb{F}_q$ admits a nontrivial complex additive character. For any such $\psi$ and injective $\mathrm{ord}\colon\mathbb{F}_q\to\mathbb{N}$, the sum $\sum_{X\in\mathfrak{u}}\psi(\operatorname{tr}(XA))$ equals $q^{e(D)}$ for $A\in\mathfrak{p}$ and $0$ otherwise. | proved | `exists_nontrivial_addChar_complex`, `sum_uMat_trace_addChar` |
 | 3.2 | $H(gMg^{-1}) = H(M)$ | proved | `sum_nilpotent_addChar_conj` |
 | 3.2 | A permutation matrix groups equal entries of $D$ | replaced | An injective order on the field sorts the values of $t$, so no permutation is needed: `uMat`, `pMat` and `parabolic_fourier_nilpotent` |
 | 3.2 | $U = I_n + \mathfrak{u}$ consists of invertible matrices, and $\mathfrak{u}$ has $q^{e(D)}$ elements | proved | `one_add_mul_uInv`, `card_uMat_eq` |

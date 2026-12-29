@@ -12,8 +12,8 @@ set_option autoImplicit false
 /-!
 # NilpotentMatricesPrescribedDiagonalCount Verification Entrypoint
 
-Prints the axioms of each theorem of `Challenge.lean`,
-and then the axioms of the supporting theorems.
+Prints the axioms of each declaration explicitly listed below, starting with the library's
+proofs of the statements in `Challenge.lean` and continuing with supporting declarations.
 All must depend strictly on `{propext, Classical.choice, Quot.sound}`
 with `0 sorry` and `0 native_decide`.
 -/

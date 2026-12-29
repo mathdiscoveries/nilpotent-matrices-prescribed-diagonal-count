@@ -111,7 +111,8 @@ theorem nilpotentCount_zmod2_two_lt_sixteen :
 
 /-! ### 2. `distinctPairs` -/
 
-/-- For `t = ![0, 0, 1] : Fin 3 → ZMod 2`, exactly 2 ordered pairs `(0, 2)` and `(1, 2)` differ. -/
+/-- For `t = ![0, 0, 1] : Fin 3 → ZMod 2`, the only pairs with `i < j` and `t i ≠ t j`
+are `(0, 2)` and `(1, 2)`. -/
 theorem distinctPairs_example : distinctPairs (![(0 : ZMod 2), 0, 1]) = 2 := by
   unfold distinctPairs
   have hcard : ({((0 : Fin 3), (2 : Fin 3)), (1, 2)} : Finset (Fin 3 × Fin 3)).card = 2 := by
@@ -705,8 +706,8 @@ theorem nilpotentCoordRing_nontrivial :
   Ideal.Quotient.nontrivial_iff.mpr
     ((Ideal.ne_top_iff_one _).mpr one_notMem_nilpotentIdeal)
 
-/-- Negative: the coordinate ring for `n = 2`, `d = 0` has zero divisors, so `n ≥ 3` is needed
-for integrality. -/
+/-- Over `ZMod 3` the coordinate ring for `n = 2` and `d = 0` has zero divisors.
+This rules out extending the integrality theorem to all trace-zero diagonals of size two. -/
 theorem nilpotentCoordRing_two_not_domain :
     ¬ IsDomain (NilpotentCoordRing (fun _ : Fin 2 => (0 : ZMod 3))) := by
   intro h
