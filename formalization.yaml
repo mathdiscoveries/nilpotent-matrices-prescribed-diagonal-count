@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Nilpotent matrices over F_q with a prescribed diagonal: a zero-sum set-partition formula"
+  name: "Nilpotent matrices over F_q with a prescribed diagonal: exact count"
   description: "We count the nilpotent n by n matrices, n at least 1, over a finite field that have a prescribed diagonal d. The count is an explicit sum over the set partitions of the index set whose blocks have zero diagonal sum. Each block contributes the connected-graph polynomial, which is a power of q-1 times the tree inversion enumerator. The consequences are a counting polynomial valid over every finite extension, its degree, leading and lowest coefficients for d of sum zero, a closed formula for generic diagonals with the orbit count of the diagonal torus, the largest count, and a lower bound for d of sum zero that exactly the generic d attain. For n at least 3 and d of sum zero the scheme of such matrices is a geometrically integral complete intersection of dimension (n-1)^2, smooth exactly where the (n-1)st power is nonzero. This Lean 4 package states and proves 49 theorems and assumes no external result. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05A15", "15B33", "14G15", "05C31"]
 
 sources:
-  - title: "Nilpotent matrices over F_q with a prescribed diagonal: a zero-sum set-partition formula"
+  - title: "Nilpotent matrices over F_q with a prescribed diagonal: exact count"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25628789"

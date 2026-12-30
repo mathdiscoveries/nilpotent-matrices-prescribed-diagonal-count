@@ -1,4 +1,4 @@
-# Nilpotent matrices over F_q with a prescribed diagonal: a zero-sum set-partition formula (Lean 4)
+# Nilpotent matrices over F_q with a prescribed diagonal: exact count (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
