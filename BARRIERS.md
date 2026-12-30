@@ -2,7 +2,7 @@
 
 **Remaining barriers: 0 of 49 compared theorems. External hypotheses: 0.**
 
-All 49 theorems in `Challenge.lean` are proved, and none assumes an external result.
+`Challenge.lean` specifies 49 theorems with placeholder proofs (`sorry`). The implementation library `NilpotentMatricesPrescribedDiagonalCount` imported by `Solution.lean` proves all 49 corresponding statements; those library proofs use only `propext`, `Classical.choice` and `Quot.sound`, contain no `sorry` and no `native_decide`, and assume no external result.
 
 ## All compared theorems
 

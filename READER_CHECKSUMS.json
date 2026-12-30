@@ -162,7 +162,7 @@
     },
     {
       "path": "NilpotentMatricesPrescribedDiagonalCount/receipt.json",
-      "source_sha256": "41fe58f037be5b7e42b0e0d455bb4e5c6722c5a5a539a1bea1a347b98b363c18",
+      "source_sha256": "f3786cffd9da47176e1e2cf34040c0739034b4fb14e627d73b6671debed7c33b",
       "source_lines": 5863,
       "reader_sha256": "6e7bea87d0f00f3c10bca7efe5d754137ec788a2349a7a849bd5e8b0908bbce1",
       "reader_lines": 5303,
@@ -170,18 +170,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "70340b03dcbebe030f4149757598384dea12e402fb8beeeb07f2fc48aac008ed",
-      "source_lines": 115,
-      "reader_sha256": "c252260baefeef47c90926707742f5bcfd2c2bf2741b3085cc21df1a86242df1",
-      "reader_lines": 117,
+      "source_sha256": "8498ff591de0e7fc1df04c7ba8c0e311d19e0178a5684081ee750271d9fb19d8",
+      "source_lines": 123,
+      "reader_sha256": "a58d92bfcb029b7d49e6e8a153825bb3a12bce2225c0533159cf2b4c21a99104",
+      "reader_lines": 125,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "c81ae4a22c1ca7535f9da3bf4ac2b5568a971a08b2bc3dc924222b03357e3d0d",
-      "source_lines": 407,
-      "reader_sha256": "2cda7db91ad5692e80587b16a0081796a442c4f681f3a5b583a57835d4cb896f",
-      "reader_lines": 407,
+      "source_sha256": "4a95e05e0aeab76872e503383c26c78c9b610f3965fa8c6f58131f1f14200c05",
+      "source_lines": 484,
+      "reader_sha256": "b9418304b8884c9d3f151141a2b5f70e98f6634cdf2e4f8950164fd7a3875f1a",
+      "reader_lines": 484,
       "summary": "standalone reader metadata export"
     }
   ]

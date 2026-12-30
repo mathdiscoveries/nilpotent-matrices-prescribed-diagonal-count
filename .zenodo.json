@@ -153,6 +153,46 @@
       "identifier": "10.4310/mrl.260612170802",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.1215/ijm/1255454112",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9904-1968-11888-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02107572",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0097-3165(79)90108-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2372655",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1704.08037",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2502.11636",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:0808.2169",
+      "relation": "references",
+      "scheme": "arxiv"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

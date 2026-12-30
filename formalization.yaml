@@ -24,6 +24,16 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "Presents Theorem M1 (zero-sum set-partition formula) and its consequences, Corollaries A1 (zero-diagonal formula and counting polynomial), A2 (geometric irreducibility and integrality), B1 (generic diagonal and torus quotient) and C1 (zero-sum invariance, monotonicity and total sum), sources/target.md section 2, which this package formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/nilpotent-matrices-prescribed-diagonal-count."
+  - title: "The probability that a matrix be nilpotent"
+    authors:
+      - "N. J. Fine"
+      - "I. N. Herstein"
+    id: "https://doi.org/10.1215/ijm/1255454112"
+    type: paper
+    location: "Illinois J. Math. 2 (1958), no. 4A, 499-504"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Original publication of the unrestricted nilpotent matrix count q^(m^2 - m) over F_q (for m ≥ 0), as quoted in Leinster, Section 1 (arXiv:1912.12562v2, p. 1); the original 1958 article was not read. This package independently proves the count as Lemma L1 (fine_herstein_count in FineHerstein.lean) via Fitting decomposition rather than Fine and Herstein’s partition-theoretic proof."
   - title: "Arithmetic and metric aspects of open de Rham spaces"
     authors:
       - "Tamás Hausel"
@@ -50,19 +60,86 @@ sources:
     id: "https://doi.org/10.1080/00029890.1969.12000162"
     type: paper
     location: "Amer. Math. Monthly 76 (1969), no. 2, 167-169"
-    relationship: independently-proves
+    relationship: adapts
     author_endorsement: n/a
-    note: "Fillmore's theorem, as stated on p. 1 of Borobia (arXiv:1704.08037) and of Stasinski (arXiv:2502.11636); the original was not read: a non-scalar matrix over a field is similar to a matrix with any prescribed diagonal of the same trace. Applied to a regular nilpotent Jordan block it gives the existence in exists_regular_nilpotent_prescribed_diag for n at least two, which this package proves by an explicit Hessenberg construction."
+    note: "Fillmore's theorem (Theorem 2), as quoted in Borobia, Section 1, Theorem 1 (arXiv:1704.08037v1, p. 1) and Stasinski, Section 1 (arXiv:2502.11636v1, p. 1); the original 1969 article was not read: a non-scalar matrix over a field is similar to a matrix with any prescribed diagonal of the same trace. Applied to a regular nilpotent Jordan block, it gives the regular-nilpotent specialization for n ≥ 2; this package proves that specialization directly for all n ≥ 1 and trace-zero d (using the zero matrix at n = 1 and an explicit upper Hessenberg construction for n ≥ 2) in exists_regular_nilpotent_prescribed_diag (Hessenberg.lean), rather than Fillmore's full theorem for general non-scalar matrices."
+  - title: "Fillmore Theorem for integers"
+    authors:
+      - "Alberto Borobia"
+    id: "https://arxiv.org/abs/1704.08037"
+    type: paper
+    location: "Section 1, Theorem 1 (arXiv:1704.08037v1, p. 1)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Section 1, Theorem 1 (arXiv:1704.08037v1, p. 1; journal version Linear Algebra Appl. 531 (2017), 281–284, doi:10.1016/j.laa.2017.06.011, not read) states Fillmore's theorem over fields. Applied to a regular nilpotent Jordan block, that statement gives the regular-nilpotent specialization for n ≥ 2, which this package proves directly for all n ≥ 1 and trace-zero d (using the zero matrix at n = 1 and an explicit upper Hessenberg construction for n ≥ 2) in exists_regular_nilpotent_prescribed_diag (Hessenberg.lean)."
+  - title: "On Fillmore's theorem over integrally closed domains"
+    authors:
+      - "Alexander Stasinski"
+    id: "https://arxiv.org/abs/2502.11636"
+    type: paper
+    location: "Section 1 (arXiv:2502.11636v1, p. 1)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Section 1 (arXiv:2502.11636v1, p. 1; journal version Linear Multilinear Algebra 73 (2025), 3375–3379, doi:10.1080/03081087.2025.2540026, not read) states Fillmore's theorem over fields (citing Theorem 2 of Fillmore). Applied to a regular nilpotent Jordan block, that statement gives the regular-nilpotent specialization for n ≥ 2, which this package proves directly for all n ≥ 1 and trace-zero d (using the zero matrix at n = 1 and an explicit upper Hessenberg construction for n ≥ 2) in exists_regular_nilpotent_prescribed_diag (Hessenberg.lean)."
+  - title: "The inversion enumerator for labeled trees"
+    authors:
+      - "C. L. Mallows"
+      - "John Riordan"
+    id: "https://doi.org/10.1090/S0002-9904-1968-11888-9"
+    type: paper
+    location: "Bull. Amer. Math. Soc. 74 (1968), no. 1, 92-94"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Introduces the tree inversion enumerator J_m(X), the connected-graph identity c_m(X) = (X - 1)^(m-1) J_m(X) (m ≥ 1), and the cut-component recurrence for J_m(X) (m ≥ 2), as quoted in Scott and Sokal, Section 4.2, equations (4.15)–(4.17) (arXiv:0803.1477v2, pp. 28–29); the original 1968 article was not read. In Lean, GraphTreeInversion.lean proves the recurrence as treeInversionPoly_kreweras (alongside the equivalent connected-graph recurrence connGraphPoly_kreweras, Scott and Sokal equation (4.14)) to deduce connGraphPoly_eq_treeInversionPoly (Lemma L3(2)), and OrderAtOne.lean reuses treeInversionPoly_kreweras at X = 1 with Abel’s binomial identity to prove Cayley’s formula (treeInversionPoly_eval_one) and prescribedDiagPoly_order_at_one (for n ≥ 1 and trace-zero d)."
+  - title: "Une famille de polynômes ayant plusieurs propriétés énumératives"
+    authors:
+      - "G. Kreweras"
+    id: "https://doi.org/10.1007/BF02107572"
+    type: paper
+    location: "Period. Math. Hungar. 11 (1980), no. 4, 309-320"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Establishes the tree-inversion identity c_m(X) = (X - 1)^(m-1) J_m(X) (m ≥ 1) and the cut-component recurrence for J_m(X) (m ≥ 2), as quoted in Scott and Sokal, Section 4.2, equations (4.15)–(4.17) (arXiv:0803.1477v2, pp. 28–29); the original 1980 article was not read. In Lean, GraphTreeInversion.lean proves the recurrence as treeInversionPoly_kreweras (alongside connGraphPoly_kreweras) to deduce connGraphPoly_eq_treeInversionPoly (Lemma L3(2)), and OrderAtOne.lean reuses treeInversionPoly_kreweras at X = 1 with Abel’s binomial identity to prove treeInversionPoly_eval_one and prescribedDiagPoly_order_at_one (for n ≥ 1 and trace-zero d)."
+  - title: "Depth-first search as a combinatorial correspondence"
+    authors:
+      - "Ira Gessel"
+      - "Da-Lun Wang"
+    id: "https://doi.org/10.1016/0097-3165(79)90108-0"
+    type: paper
+    location: "J. Combin. Theory Ser. A 26 (1979), no. 3, 308-313"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Cited for the tree inversion enumerator J_m(X) and the connected-graph identity c_m(X) = (X - 1)^(m-1) J_m(X) (m ≥ 1), as quoted in Scott and Sokal, Section 4.2, equations (4.15)–(4.16) (arXiv:0803.1477v2, p. 29, ref. [20]); the original 1979 article was not read (its title identifies the depth-first search correspondence). Section 3.4 of sources/proof.md uses a largest-neighbor depth-first search bijection to prove Lemma L3(2), whereas the Lean proof (connGraphPoly_eq_treeInversionPoly in GraphTreeInversion.lean) does not use depth-first search and instead proves the identity for m ≥ 1 by strong induction comparing connGraphPoly_kreweras and treeInversionPoly_kreweras (m ≥ 2)."
   - title: "Some variants of the exponential formula, with application to the multivariate Tutte polynomial (alias Potts model)"
     authors:
       - "Alexander D. Scott"
       - "Alan D. Sokal"
     id: "https://arxiv.org/abs/0803.1477"
     type: paper
-    location: "Section 4, equation (4.16)"
+    location: "Section 4.2, equations (4.14)-(4.17)"
     relationship: adapts
     author_endorsement: n/a
-    note: "Equation (4.16) gives the identity between connected graphs and tree inversions. The proof of this identity in Section 3.4 of sources/proof.md uses a largest-neighbour depth-first search bijection. In Lean, connGraphPoly_eq_treeInversionPoly proves the identity by strong induction, comparing the two recurrences for m ≥ 2. M1 adapts Scott and Sokal’s Potts expansion over set partitions to the prescribed-diagonal count."
+    note: "Section 4.2 (arXiv:0803.1477v2, pp. 28–29; Séminaire Lotharingien de Combinatoire 61A (2009), article 61Ae) records the connected-graph / tree-inversion identity (equation (4.16)), the connected-graph recurrence (equation (4.14)), and the Mallows–Riordan–Kreweras tree-inversion recurrence (equation (4.17)). Section 3.4 of sources/proof.md proves Lemma L3(2) by a largest-neighbor depth-first search bijection (adapting Gessel and Wang). In Lean, GraphTreeInversion.lean proves the two recurrences for m ≥ 2 (connGraphPoly_kreweras and treeInversionPoly_kreweras) and compares them by strong induction to prove connGraphPoly_eq_treeInversionPoly (m ≥ 1), and OrderAtOne.lean reuses treeInversionPoly_kreweras at X = 1 for prescribedDiagPoly_order_at_one (n ≥ 1, trace-zero d). M1 also adapts Scott and Sokal’s Potts expansion over set partitions to the prescribed-diagonal count."
+  - title: "Number of points of varieties in finite fields"
+    authors:
+      - "Serge Lang"
+      - "André Weil"
+    id: "https://doi.org/10.2307/2372655"
+    type: paper
+    location: "Amer. J. Math. 76 (1954), no. 4, 819-827"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Section 3.6, Step 2 of sources/proof.md applies the Lang–Weil theorem and its Lemma 1, as quoted in Ghorpade and Lachaud, Introduction, equation (6), and Section 12, Proposition 12.1 (arXiv:0808.2169v1, pp. 3 and 38; the original 1954 article was not read), to the projective closures of the irreducible components of N_d to establish the point-count asymptotics that force geometric irreducibility and determine dimension (n - 1)^2 in Corollary A2 (for n ≥ 3 and trace-zero d). The Lean proof does not use Lang–Weil or point counts: over any field, for trace-zero d, it proves dimension (n - 1)^2 and codimension n - 1 for all n ≥ 1 (nilpotentCoordRing_dimension in Dimension.lean) and geometric integrality and the exact smooth locus for n ≥ 3 (nilpotentCoordRing_geometrically_integral in Irreducible.lean, nilpotentCoordRing_smoothLocus in SmoothLocus.lean) using affine row charts and associated primes."
+  - title: "Étale cohomology, Lefschetz Theorems and Number of Points of Singular Varieties over Finite Fields"
+    authors:
+      - "Sudhir R. Ghorpade"
+      - "Gilles Lachaud"
+    id: "https://arxiv.org/abs/0808.2169"
+    type: paper
+    location: "Introduction, equation (6), and Section 12, Proposition 12.1 (arXiv:0808.2169v1, pp. 3 and 38)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Introduction, equation (6) (and Section 11, Theorem 11.1) records the projective Lang–Weil inequality, and Section 12, Proposition 12.1 states the quantitative projective version |X(F_q)| ≤ (deg X) π_{dim X} of Lang–Weil Lemma 1 (arXiv:0808.2169v1, pp. 3, 35, and 38; revised version of Mosc. Math. J. 2 (2002), 589–631, doi:10.17323/1609-4514-2002-2-3-589-631, and 9 (2009), 431–438, doi:10.17323/1609-4514-2009-9-2-431-438, journal versions not read), which Section 3.6, Step 2 of sources/proof.md applies to the projective closures of the irreducible components of N_d in Corollary A2 (for n ≥ 3 and trace-zero d). The Lean proof does not use Lang–Weil or point counts: over any field, for trace-zero d, it proves dimension (n - 1)^2 and codimension n - 1 for all n ≥ 1 (nilpotentCoordRing_dimension in Dimension.lean) and geometric integrality and the exact smooth locus for n ≥ 3 (nilpotentCoordRing_geometrically_integral in Irreducible.lean, nilpotentCoordRing_smoothLocus in SmoothLocus.lean) using affine row charts and associated primes."
   - title: "Enumerating matrices with prescribed entries in an adjoint orbit"
     authors: ["Samrith Ram"]
     id: "https://arxiv.org/abs/2606.27497"
@@ -281,7 +358,7 @@ verification:
 related_formalizations: []
 
 status:
-  scope: "All 49 statements in Challenge.lean are proved, under their stated hypotheses."
+  scope: "Challenge.lean specifies 49 theorems with placeholder proofs (sorry); the implementation library NilpotentMatricesPrescribedDiagonalCount imported by Solution.lean proves all 49 corresponding statements under their stated hypotheses, with zero sorry, zero native_decide, and only the permitted axioms propext, Classical.choice, and Quot.sound."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
